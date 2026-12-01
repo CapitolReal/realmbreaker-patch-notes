@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realmbreaker Golf: Dev Update, 25 November 2026</title>
+<meta name="description" content="Test Build 20 and after: two skins to earn for every champion, the three newest holes reworked, the Archmage's home, new dragons, and a review of all 36 abilities.">
+<meta name="theme-color" content="#f2c75b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Realmbreaker Golf">
+<meta property="og:title" content="Dev Update: eighteen skins, three holes reworked">
+<meta property="og:description" content="Eighteen champion skins to earn, the Great Forge, the Giant's Feast and the World Turtle reworked, the Archmage's home on the Starfall Isles, new dragons, a landing camera, and every ability reviewed.">
+<meta property="og:url" content="https://capitolreal.github.io/realmbreaker-patch-notes/">
+<meta property="og:image" content="https://capitolreal.github.io/realmbreaker-patch-notes/img/d2-hero.jpg">
+<meta property="og:image:width" content="1640">
+<meta property="og:image:height" content="585">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0a0f0d;
+  --bg-2:#0f1713;
+  --panel:#141e19;
+  --panel-2:#1a2620;
+  --ink:#ece6d6;
+  --ink-dim:#a7ac9d;
+  --ink-faint:#737a6e;
+  --gold:#f2c75b;
+  --gold-hi:#ffe09a;
+  --gold-deep:#b58430;
+  --line:rgba(242,199,91,.24);
+  --line-soft:rgba(236,230,214,.10);
+  --fairway:#8fd16a;
+  --plate-a:#6f9f4c;
+  --plate-b:#3c6a2c;
+  --ember:#ff8a52;
+  --steel:#8fbbe0;
+  --wrap:1180px;
+  --gut:clamp(18px,4vw,40px);
+  --font:"Archivo",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:17px;line-height:1.6;font-stretch:100%;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--gold);color:#17120a}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.label{font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--gold)}
+.dim{color:var(--ink-dim)}
+p{margin:0 0 1em;max-width:65ch}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,15,13,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:24px;margin-left:auto}
+.top nav a{text-decoration:none;font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--ink-dim);padding:6px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.top nav a:hover{color:var(--gold-hi);border-color:var(--gold)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+.build{font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#17120a;background:linear-gradient(180deg,var(--gold-hi),var(--gold));padding:5px 10px 4px;border-radius:3px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#06090a}
+.hero-art{position:relative}
+.hero-art img{width:100%;aspect-ratio:1640/585;max-height:640px;object-fit:cover;object-position:50% 40%}
+.hero-art::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(10,15,13,.30) 0%,rgba(10,15,13,0) 14%,rgba(10,15,13,0) 58%,rgba(10,15,13,.80) 86%,var(--bg) 100%)}
+.hero-copy{position:relative;margin-top:clamp(-120px,-8vw,-24px);padding-bottom:44px}
+.hero h1{
+  margin:10px 0 18px;font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;
+  font-size:clamp(33px,6vw,78px);line-height:.96;letter-spacing:-.01em;text-wrap:balance;
+  text-shadow:0 3px 26px rgba(0,0,0,.75);
+}
+.hero h1 em{font-style:inherit;background:linear-gradient(180deg,var(--gold-hi) 10%,var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 14px rgba(0,0,0,.7))}
+.hero .lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink);max-width:60ch;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.credit{font-stretch:75%;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.notice{display:inline-block;margin:6px 0 0;padding:10px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;background:rgba(20,30,25,.86);font-size:15.5px;color:var(--ink);max-width:70ch}
+.notice strong{color:var(--gold-hi);font-weight:700}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,var(--panel-2),var(--panel));position:relative;margin-top:26px}
+.stats::before,.stats::after,.plate::before,.plate::after{content:"";position:absolute;top:50%;width:9px;height:9px;background:var(--gold);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 2px var(--bg)}
+.stats::before,.plate::before{left:-5px}
+.stats::after,.plate::after{right:-5px}
+.stat{padding:22px 22px 20px;border-left:1px solid var(--line-soft)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-weight:900;font-style:italic;font-stretch:112%;font-size:clamp(24px,2.7vw,36px);line-height:1.05;white-space:nowrap}
+.stat b i{font-style:normal;font-weight:500;color:var(--gold);padding:0 .12em}
+.stat b span{color:var(--ink-faint)}
+.stat .label{display:block;margin-top:8px}
+.stat small{display:block;color:var(--ink-dim);font-size:14px;line-height:1.4;margin-top:2px}
+.fine{font-size:14.5px;color:var(--ink-dim);margin-top:14px;max-width:78ch}
+.fine strong{color:var(--ink);font-weight:600}
+
+/* sections */
+section{padding:clamp(54px,7vw,96px) 0}
+.alt{background:
+  repeating-linear-gradient(115deg,rgba(143,209,106,.028) 0 46px,rgba(143,209,106,0) 46px 92px),
+  linear-gradient(180deg,var(--bg-2),var(--bg));
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.plate{position:relative;display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#26342c,#131b17);margin-bottom:26px;max-width:100%}
+.plate-n{display:grid;place-items:center;min-width:74px;padding:0 14px;border-radius:9px 0 0 9px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));font-weight:900;font-style:italic;font-stretch:118%;font-size:32px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.plate-t{padding:11px 26px 10px 18px}
+.plate h2{margin:0;font-weight:800;font-stretch:118%;text-transform:uppercase;font-size:clamp(19px,2.4vw,27px);line-height:1.1;letter-spacing:.01em}
+.plate .label{font-size:12.5px;color:var(--ink-dim)}
+.intro{font-size:18px;color:var(--ink);margin-bottom:30px}
+
+/* rules strip */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.rule{border:1px solid var(--line-soft);border-top:3px solid var(--c);border-radius:6px;padding:16px 18px;background:var(--panel)}
+.rule h3{margin:0 0 4px;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:16px;color:var(--c)}
+.rule p{margin:0;color:var(--ink-dim);font-size:15.5px}
+.rule kbd,.notes kbd{font-family:inherit;font-weight:700;font-size:.82em;color:#17120a;background:var(--ink);border-radius:4px;padding:1px 7px 0;margin:0 2px}
+.r-p{--c:var(--gold)} .r-s{--c:var(--steel)} .r-a{--c:var(--fairway)}
+
+/* notes */
+.film ul,.notes ul{list-style:none;margin:0;padding:0}
+.film li,.notes li{position:relative;padding:0 0 0 22px;margin:0 0 12px;max-width:68ch}
+.film li::before,.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.group{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(18px,4vw,56px);padding:30px 0;border-top:1px solid var(--line-soft)}
+.group:first-of-type{border-top:1px solid var(--line)}
+.group h3{margin:0;font-weight:800;font-stretch:118%;text-transform:uppercase;font-size:20px;line-height:1.15}
+.chip{display:inline-flex;align-items:center;gap:8px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--c);margin-bottom:10px}
+.chip::before{content:"";width:8px;height:8px;background:var(--c);transform:rotate(45deg)}
+.group .count{font-size:14px;color:var(--ink-faint);margin-top:6px}
+.notes li{margin-bottom:14px}
+.notes li::before{background:var(--c)}
+.notes li strong{color:#fff;font-weight:700}
+.c-new{--c:var(--fairway)} .c-perf{--c:var(--gold)} .c-fix{--c:var(--ember)} .c-tool{--c:var(--steel)}
+
+/* art band */
+.band{position:relative;margin:0}
+.band img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 42%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(10,15,13,0) 22%,rgba(10,15,13,0) 60%,var(--bg) 100%)}
+.band figcaption{position:absolute;z-index:1;left:0;right:0;bottom:16px;text-align:right}
+
+/* scorecard */
+.card{list-style:none;margin:0;padding:6px 0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.row{display:grid;grid-template-columns:52px minmax(150px,1.15fr) minmax(0,3fr) 132px 70px;align-items:center;gap:0 18px;padding:9px 22px 9px 14px;border-top:1px solid var(--line-soft)}
+.row:first-child{border-top:0}
+.row .n{justify-self:start;display:grid;place-items:center;width:42px;height:30px;border-radius:5px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));font-weight:900;font-style:italic;font-stretch:112%;font-size:17px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.row .nm{font-weight:600;font-size:16px;line-height:1.25}
+.row .nm small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-faint);font-stretch:75%;text-transform:uppercase;letter-spacing:.12em}
+.bar{position:relative;height:12px;background:rgba(255,255,255,.055);border-radius:2px}
+.bar .b,.bar .g{position:absolute;top:0;bottom:0}
+.bar .b{left:0;width:calc(var(--b)/120*100%);background:#55635a;border-radius:2px 0 0 2px}
+.bar .g{left:calc(var(--b)/120*100%);width:calc((var(--a) - var(--b))/120*100%);background:linear-gradient(90deg,var(--gold-deep),var(--gold));border-radius:0 2px 2px 0}
+.row.newhole .bar .g{background:linear-gradient(90deg,var(--plate-b),var(--fairway))}
+.bar::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:rgba(236,230,214,.34)}
+.row .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink-dim)}
+.row .v i{font-style:normal;color:var(--ink-faint);padding:0 .3em}
+.row .v b{color:#fff;font-weight:800;font-size:18px}
+.row .d{text-align:right;font-weight:800;font-stretch:112%;font-style:italic;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .d.even{color:var(--ink-faint);font-style:normal;font-stretch:75%;letter-spacing:.12em;font-size:13px}
+.row .d.nw{color:var(--fairway);font-style:normal;font-stretch:75%;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.row.head{padding-top:12px;padding-bottom:8px}
+.row.head span{font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--ink-faint)}
+.axis{position:relative;height:16px}
+.axis span{position:absolute;top:0;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.row.total{border-top:1px solid var(--line);background:rgba(242,199,91,.05);padding-top:13px;padding-bottom:13px}
+.row.total .nm{font-weight:800;font-stretch:112%;text-transform:uppercase}
+.row.total .n{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#17120a;text-shadow:none;font-size:13px;font-stretch:75%;font-style:normal;letter-spacing:.08em}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 16px;font-size:14px;color:var(--ink-dim)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:10px;border-radius:2px;background:#55635a}
+.key .k-a{background:linear-gradient(90deg,var(--gold-deep),var(--gold))}
+.key .k-n{background:linear-gradient(90deg,var(--plate-b),var(--fairway))}
+.key .k-t{width:1px;height:16px;background:rgba(236,230,214,.5);border-radius:0}
+
+/* champions and their kits */
+.champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.champ{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel);transition:border-color .2s,transform .2s}
+.champ:hover{border-color:var(--line);transform:translateY(-3px)}
+.champ img{width:100%;aspect-ratio:1040/580;object-fit:cover}
+.champ figcaption{padding:15px 18px 18px;border-top:1px solid var(--line)}
+.champ h3{margin:0;font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:17px;line-height:1.2}
+.champ .label{display:block;margin:3px 0 0;font-size:12.5px}
+.kit{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
+.kit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding-left:11px;border-left:2px solid var(--c)}
+.kit b{font-weight:800;font-stretch:108%;text-transform:uppercase;font-size:14.5px;line-height:1.25;color:#fff}
+.kit span{font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--c);white-space:nowrap}
+.kit p{grid-column:1/-1;margin:1px 0 0;color:var(--ink-dim);font-size:14.5px;line-height:1.4;font-style:normal}
+.k-p{--c:var(--gold)} .k-s{--c:var(--steel)} .k-a{--c:var(--fairway)}
+
+/* galleries */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shot{margin:0}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line-soft);border-radius:6px}
+.shot figcaption{padding-top:9px;font-size:15px;color:var(--ink-dim)}
+.shot figcaption b{display:block;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--gold)}
+.shot figcaption strong{color:var(--ink);font-weight:700}
+
+/* holes */
+.holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.holes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hole{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel)}
+.hole img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hole figcaption{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.hole .hn{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.hole .hn i{display:grid;place-items:center;min-width:42px;height:30px;padding:0 6px;border-radius:5px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));font-weight:900;font-style:italic;font-stretch:112%;font-size:17px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.hole h3{margin:0;font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:17px;line-height:1.2}
+.hole .label{display:block;font-size:12.5px;margin-bottom:8px}
+.hole p{margin:0;color:var(--ink-dim);font-size:15.5px}
+
+/* known gaps */
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gap{border:1px solid var(--line-soft);border-left:3px solid var(--ember);border-radius:6px;padding:20px 22px;background:var(--panel)}
+.gap h3{margin:0 0 6px;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:16px}
+.gap p{margin:0;color:var(--ink-dim);font-size:16px}
+
+/* footer */
+footer{position:relative;background:#06090a;border-top:1px solid var(--line)}
+footer .art img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 62%}
+footer .art{position:relative}
+footer .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,10,.35),rgba(6,9,10,0) 30%,rgba(6,9,10,.2) 60%,#06090a 100%)}
+.sign{position:relative;margin-top:clamp(-64px,-4vw,-14px);padding-bottom:46px;text-align:center}
+.sign img{height:clamp(42px,6vw,70px);width:auto;margin:0 auto 14px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.8))}
+.sign .tour{font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:var(--ink)}
+.sign .soon{font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,3.6vw,40px);margin:12px 0 6px;color:var(--gold)}
+.sign .meta{margin:18px auto 0;color:var(--ink-faint);font-size:13.5px;max-width:none}
+.sign .meta a{color:var(--ink-dim)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-art img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.12s}
+  .hero-copy>*:nth-child(3){animation-delay:.24s}
+  .hero-copy>*:nth-child(4){animation-delay:.38s}
+  .hero-copy>*:nth-child(5){animation-delay:.5s}
+  @keyframes settle{from{transform:scale(1.07);filter:brightness(.55)}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.champ{transition:none}}
+
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .champs,.holes,.shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules{grid-template-columns:1fr}
+  .group{grid-template-columns:1fr;gap:14px}
+  .gaps{grid-template-columns:1fr}
+  .row{grid-template-columns:46px minmax(120px,1fr) minmax(0,1.6fr) 118px 58px;gap:0 12px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between;height:56px}
+  .top img{height:25px}
+  html{scroll-padding-top:66px}
+  .row{grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"n nm d" "n bar bar" "n v v";gap:5px 12px;padding:11px 14px 11px 12px;align-items:center}
+  .row .n{grid-area:n;align-self:start;width:36px}
+  .row .nm{grid-area:nm}.row .bar,.row .axis{grid-area:bar}.row .v{grid-area:v;text-align:left;font-size:14.5px}.row .d{grid-area:d}
+  .row .v b{font-size:15.5px}
+  .row.head{grid-template-areas:"n nm d" "n bar bar"}
+  .row.head .v{display:none}
+  .shots,.shots.three,.gaps,.holes,.holes.two{grid-template-columns:1fr}
+  .band img,footer .art img{aspect-ratio:16/9}
+  .band figcaption{position:static;text-align:left;padding-top:6px}
+}
+@media (max-width:540px){
+  .stats{grid-template-columns:1fr}
+  .stat{border-left:0;padding:16px 18px}
+  .stat:nth-child(n+2){border-top:1px solid var(--line-soft)}
+  .champs{grid-template-columns:1fr}
+  .plate-n{min-width:58px;font-size:25px}
+  .plate-t{padding:9px 18px 8px 14px}
+  .build{font-size:11px}
+  .hero .label{letter-spacing:.07em;font-size:12px}
+}
+
+/* ---- 25 November 2026: where a change lives, skins, tee-view table ---- */
+.where{display:inline-block;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1.3;padding:4px 9px 3px;border-radius:3px;white-space:nowrap;vertical-align:middle}
+.where.in{color:#17120a;background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
+.where.dev{color:var(--fairway);box-shadow:inset 0 0 0 1px var(--fairway);background:rgba(143,209,106,.08)}
+.tagline{margin:-12px 0 18px}
+.split{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:44px 0 16px;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:17px;line-height:1.3;color:var(--ink-dim)}
+.plate + .split{margin-top:4px}
+.notes figcaption a,.shot figcaption a,.intro a,.sign a{text-underline-offset:3px}
+.intro a{color:var(--gold-hi)}
+.shot figcaption a{color:var(--ink)}
+
+.skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.skin{grid-column:span 2}
+.skin:last-child:nth-child(odd){grid-column:2/span 2}
+.skin{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel)}
+.skin figcaption{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.skin h3{margin:0;font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:17px;line-height:1.2}
+.skin .label{display:block;margin-top:3px;font-size:12.5px}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft)}
+.look{background:var(--panel);padding-bottom:11px;text-align:center;min-width:0}
+.look img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.look b{display:block;margin:10px 6px 0;font-weight:800;text-transform:uppercase;font-size:13.5px;line-height:1.2;color:#fff;text-wrap:balance}
+.look span{display:block;margin:3px 5px 0;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11px;line-height:1.25;color:var(--c)}
+.l1{--c:var(--ink-faint)} .l2{--c:var(--fairway)} .l3{--c:var(--gold)}
+
+.tee .bar .g{left:0;width:calc(var(--a)/240*100%);border-radius:2px}
+.tee .bar::after{left:25%}
+.tee .row .d.even{font-style:normal}
+
+@media (max-width:760px){.skins{grid-template-columns:1fr}.skin,.skin:last-child:nth-child(odd){grid-column:auto}.tagline{margin-top:-8px}}
+/*PAST-TAB*/
+.past{display:inline-flex;align-items:center;gap:7px;margin-left:10px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1;color:#0b1620;background:linear-gradient(180deg,#bfdcf3,#8fbbe0);padding:6px 11px 5px;border-radius:3px;white-space:nowrap;text-decoration:none;box-shadow:0 0 0 1px rgba(143,187,224,.35),0 4px 14px rgba(143,187,224,.18);transition:filter .15s,transform .15s}
+.past::before{content:"";width:6px;height:6px;background:#0b1620;transform:rotate(45deg)}
+.past:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.past[aria-current]{color:#8fbbe0;background:transparent;box-shadow:inset 0 0 0 1px #8fbbe0}
+.past[aria-current]::before{background:#8fbbe0}
+@media (max-width:540px){.top .build{display:none}.past{margin-left:auto}}
+/*/PAST-TAB*/</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Realmbreaker Golf, top of page"><img src="img/logo3.png" width="1210" height="234" alt="Realmbreaker Golf"></a>
+    <nav aria-label="Sections">
+      <a href="#watch">Watch</a>
+      <a href="#skins">Skins</a>
+      <a href="#holes">Holes</a>
+      <a href="#starfall">Starfall</a>
+      <a href="#play">Play</a>
+      <a href="#notes">Notes</a>
+      <a href="#gaps">To check</a>
+    </nav>
+    <span class="build">Dev Update</span>
+    <a class="past" href="updates.html">Past updates</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-art">
+    <img src="img/d2-hero.jpg" width="1640" height="585" alt="In-game: the World Turtle from above. A fairway is cut into his mossy shell, and his head is turned back toward the tee.">
+  </div>
+  <div class="wrap hero-copy">
+    <div class="label">Dev update &nbsp;&middot;&nbsp; 25 November 2026 &nbsp;&middot;&nbsp; Test Build 20 and after</div>
+    <h1>Eighteen skins.<br><em>Three holes reworked.</em></h1>
+    <p class="lede">Test Build 20 was packaged on 24 November. Since then every champion has gained two skins to earn, the three newest holes have been reworked, and all 36 abilities have been filmed, reviewed and tidied.</p>
+    <p class="notice"><strong>Two labels on this page.</strong> <span class="where in">In Test Build 20</span> is in the packaged build. <span class="where dev">Since Test Build 20</span> is in the development build and ships in the next test build.</p>
+
+    <div class="stats">
+      <div class="stat"><b>18</b><span class="label">New skins</span><small>two for each of the nine champions</small></div>
+      <div class="stat"><b>3</b><span class="label">Holes reworked</span><small>the Great Forge, the Giant's Feast, the World Turtle</small></div>
+      <div class="stat"><b>36</b><span class="label">Abilities reviewed</span><small>each one filmed in play, the faults fixed</small></div>
+      <div class="stat"><b><span>10</span><i>&rarr;</i>5</b><span class="label">Computer's score, hole 10</span><small>it no longer hits out of bounds five times running</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="watch" style="padding:clamp(36px,5vw,64px) 0 0">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">&#9654;</span><div class="plate-t"><h2>Watch the update</h2><span class="label">1 min 33 s &nbsp;&middot;&nbsp; in-game footage, narrated</span></div></div>
+    <video controls preload="metadata" playsinline poster="video/update-2026-11-25-poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"><source src="video/update-2026-11-25.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<main>
+
+<section id="skins">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">01</span><div class="plate-t"><h2>Champion skins</h2><span class="label">Two more looks for every champion</span></div></div>
+    <p class="tagline"><span class="where dev">Since Test Build 20</span></p>
+    <p class="intro">Each champion has two new outfits. They are new models, not recolours, and each keeps to its champion's theme. You earn them by playing that champion.</p>
+    <div class="rules">
+      <div class="rule r-a"><h3>Second look</h3><p>Five birdies or better with that champion, counted across any rounds.</p></div>
+      <div class="rule r-p"><h3>Third look</h3><p>A full eighteen-hole round under par with that champion.</p></div>
+      <div class="rule r-s"><h3>Kept between builds</h3><p>Progress is saved outside the game folder, so a new test build does not wipe what you have earned.</p></div>
+    </div>
+    <div class="skins">
+      <figure class="skin"><figcaption><h3>Sylvara Moonbrook</h3><span class="label">Elf Ranger</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-elf-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Sylvara Moonbrook on the tee in her original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-elf-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Sylvara Moonbrook on the tee in her Autumn Court skin."><b>Autumn Court</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-elf-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Sylvara Moonbrook on the tee in her Moonlit Huntress skin."><b>Moonlit Huntress</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Malgrath the Unbound</h3><span class="label">Demon Warlord</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-demon-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Malgrath the Unbound on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-demon-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Malgrath the Unbound on the tee in his Ashen Tyrant skin."><b>Ashen Tyrant</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-demon-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Malgrath the Unbound on the tee in his Voidflame skin."><b>Voidflame</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Brokk Ironbeard</h3><span class="label">Dwarf Forgemaster</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-dwarf-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Brokk Ironbeard on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-dwarf-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Brokk Ironbeard on the tee in his Forge-Master skin."><b>Forge-Master</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-dwarf-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Brokk Ironbeard on the tee in his Mithril King skin."><b>Mithril King</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Grukka Bonecrusher</h3><span class="label">Orc Brute</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-orc-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Grukka Bonecrusher on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-orc-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Grukka Bonecrusher on the tee in his Bone Clan skin."><b>Bone Clan</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-orc-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Grukka Bonecrusher on the tee in his Iron Horde skin."><b>Iron Horde</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Vex the Hollow King</h3><span class="label">Undead Lich</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-lich-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Vex the Hollow King on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-lich-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Vex the Hollow King on the tee in his Bone Cardinal skin."><b>Bone Cardinal</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-lich-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Vex the Hollow King on the tee in his Emerald King skin."><b>Emerald King</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Archmage Thalorin</h3><span class="label">Wizard</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-wizard-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Archmage Thalorin on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-wizard-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Archmage Thalorin on the tee in his Royal Astronomer skin."><b>Royal Astronomer</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-wizard-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Archmage Thalorin on the tee in his White Wizard skin."><b>White Wizard</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Seraphine Dawnblade</h3><span class="label">Paladin</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-paladin-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Seraphine Dawnblade on the tee in her original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-paladin-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Seraphine Dawnblade on the tee in her Knight of the Rose skin."><b>Knight of the Rose</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-paladin-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Seraphine Dawnblade on the tee in her Dusk Templar skin."><b>Dusk Templar</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Fenrik Ashmane</h3><span class="label">Werewolf</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-wolf-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Fenrik Ashmane on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-wolf-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Fenrik Ashmane on the tee in his Winter Tracker skin."><b>Winter Tracker</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-wolf-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Fenrik Ashmane on the tee in his Blood Moon Alpha skin."><b>Blood Moon Alpha</b><span>Under par</span></div></div></figure>
+      <figure class="skin"><figcaption><h3>Emra the Stormtalon</h3><span class="label">Avian Valkyrie</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-emra-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Emra the Stormtalon on the tee in her original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-emra-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Emra the Stormtalon on the tee in her Sunhawk skin."><b>Sunhawk</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-emra-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Emra the Stormtalon on the tee in her Tempest Raven skin."><b>Tempest Raven</b><span>Under par</span></div></div></figure>
+    </div>
+    <p class="fine"><strong>In-game, development build.</strong> Each champion is shown on the tee of The Two Trees. The skin names are working names. Emra's wings change colour with her skin; the clubs, the Archmage's staff and Fenrik's beast form do not change yet.</p>
+    <div class="shots" style="margin-top:30px">
+      <figure class="shot"><img src="img/u2-skinrow.jpg" width="1640" height="920" loading="lazy" alt="In-game: the champion select screen. A row at the foot of the champion card reads Autumn Court, locked, five birdies with this champion, 0 of 5."><figcaption><b>Champion select</b>A row on the champion card steps through the looks. A locked one can still be looked at, and the card says in one line what earns it.</figcaption></figure>
+      <figure class="shot"><img src="img/u2-lobbyskin.jpg" width="1280" height="720" loading="lazy" alt="In-game: the online lobby. Sylvara stands by the water in her Autumn Court skin, with a row over her player plate naming the skin."><figcaption><b>Lobby</b>Online, the same row sits over your own plate, and the other players see the look you picked.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="holes" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">02</span><div class="plate-t"><h2>Three holes pushed further</h2><span class="label">Holes 16, 17 and 18, second pass</span></div></div>
+    <p class="tagline"><span class="where dev">Since Test Build 20</span></p>
+    <p class="intro">The three newest holes were playable in Test Build 20 but not finished. Each has had a second pass.</p>
+    <div class="holes">
+      <figure class="hole"><img src="img/h2-turtle.jpg" width="1280" height="720" loading="lazy" alt="In-game: a fairway sunk between the plates of a giant turtle's shell, with palms, a ruined tower and a hillside town beyond."><figcaption><div class="hn"><i>18</i><h3>The World Turtle</h3></div><span class="label">Reworked &nbsp;&middot;&nbsp; Par 4</span><p>The fairway is now dug into his shell, between plates grown over with moss, and the green lies in a bowl by his neck. He carries his head turned back, one eye on the players. He swims faster, and sea-green light shows in the seams of the shell.</p></figcaption></figure>
+      <figure class="hole"><img src="img/h2-forge.jpg" width="1280" height="720" loading="lazy" alt="In-game: a tee inside a vast mountain hall, a paved bridge running under a hammer gantry between colossal gold statues of dwarf kings."><figcaption><div class="hn"><i>16</i><h3>Halls of the Great Forge</h3></div><span class="label">Reworked &nbsp;&middot;&nbsp; Par 5 &nbsp;&middot;&nbsp; Brokk's home</span><p>The hall is far larger: eleven carved pillars up through the roof, colossal kings along the ledges, and a causeway behind the great doors. The hammer gantries are twice as tall and the hammers lift 40 yards, so there is room to aim a shot under them.</p></figcaption></figure>
+      <figure class="hole"><img src="img/h2-feast.jpg" width="1280" height="720" loading="lazy" alt="In-game: a giants' banquet table from above. A white cloth runner winds between loaves, goblets and plates to a green on a silver dish."><figcaption><div class="hn"><i>17</i><h3>The Giant's Feast</h3></div><span class="label">Reworked &nbsp;&middot;&nbsp; Par 4</span><p>The table was a straight line. The cloth runner now winds down it as a double dog-leg, round a great loaf in the middle, with folds in the cloth for ridges. The pool and two loaves were moved off the line, so a straight drive no longer hits bread or finds the water.</p></figcaption></figure>
+    </div>
+    <div class="shots three">
+      <figure class="shot"><img src="img/h2-turtle-top.jpg" width="1600" height="900" loading="lazy" alt="In-game: the turtle from high above, swimming through blue water. The course is a green strip up the middle of his mossy shell, and his head is turned back."><figcaption><b>The World Turtle</b>From above. The tee is at his tail and the green is by his neck.</figcaption></figure>
+      <figure class="shot"><img src="img/h2-coast.jpg" width="1600" height="900" loading="lazy" alt="In-game: a steep green coastal mountain with a town built up its side, seen across the sea from the turtle's shell."><figcaption><b>The coast</b>He now swims past eight coast mountains with towns built up their sides. They were modelled from a concept painting.</figcaption></figure>
+      <figure class="shot"><img src="img/h2-forge-deep.jpg" width="1280" height="720" loading="lazy" alt="In-game: inside the forge hall. A tall stone gantry holds a hammer in front of a colossal statue; beside it hang a chain, a crucible and a carved stone face lit from within."><figcaption><b>The Great Forge</b>A hammer gantry at its new height, seen across the molten metal.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="starfall">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">03</span><div class="plate-t"><h2>The Archmage's home</h2><span class="label">And the rest of Test Build 20</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 20</span></p>
+    <p class="intro">Hole 11 was rebuilt as the Archmage's home, a pocket of space outside the world. The dragons and the giant eagles were made again so that they fly properly, and two older holes were filled out.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/h2-portal.jpg" width="1280" height="720" loading="lazy" alt="In-game: a huge golden ring set with glowing runes stands in a starry void. Through it are floating islands, waterfalls and a volcano. A domed tower stands before it."><figcaption><b>The Starfall Isles</b>The Great Portal is 1,700 yards across and shows the shattered realms from the opening cinematic. His tower, three drifting libraries and two orreries stand round the hole.</figcaption></figure>
+      <figure class="shot"><img src="img/c2-dragon.jpg" width="1280" height="720" loading="lazy" alt="In-game: a purple dragon in level flight against the stars, wings spread, with a second dragon behind it."><figcaption><b>New dragons</b>The old dragons were upright sculptures that could only wobble. The new ones were modelled in level flight and given skeletons, so their wings beat and glide.</figcaption></figure>
+      <figure class="shot"><img src="img/c2-eagle.jpg" width="1280" height="720" loading="lazy" alt="In-game: a giant eagle gliding over a sea of cloud, wings spread and white tail fanned."><figcaption><b>Giant eagles</b>The eagles of Stormcrown Aerie stand on their peaks, take off, fly, glide and hover, each with its own motion.</figcaption></figure>
+      <figure class="shot"><img src="img/h2-spine.jpg" width="1280" height="720" loading="lazy" alt="In-game: the tee of Dragon's Spine. Malgrath stands on dark ground beside a giant ribcage, with glowing mushrooms, lava light and volcanoes close behind."><figcaption><b>Dragon's Spine</b>The volcano ring and the mesas were moved in to the edge of the ground, and the gap was filled with spires, lit mushrooms, ribs and lava light.</figcaption></figure>
+    </div>
+    <p class="fine"><strong>About the pictures.</strong> Every picture on this page was taken in the 25 November development build. The ones in this section show Test Build 20's content as it looks today.</p>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-new">
+        <li><strong>An apprentice</strong> lives on the Starfall Isles. He greets you, points the way on each turn and works the teleport.</li>
+        <li><strong>Four dragons</strong> use the new rig: fire and frost, and an astral and a gold one that circle the Starfall Isles.</li>
+        <li><strong>A celebration for every champion</strong> when their ball drops. The Archmage moonwalks.</li>
+        <li><strong>Gloomgate Vale</strong> is laid out again: a winding fairway over four rises, and a two-tier green.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">04</span><div class="plate-t"><h2>Abilities, smoothed</h2><span class="label">A review of all 36, and two ideas from older golf games</span></div></div>
+    <p class="tagline"><span class="where dev">Since Test Build 20</span></p>
+    <p class="intro">Every ability was filmed in play on one hole and the film was read frame by frame. Nine kinds of fault came out of it. The changed abilities were filmed again, except the four listed under <a href="#gaps">Not yet verified</a>.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/a2-swords.jpg" width="1280" height="720" loading="lazy" alt="In-game: Seraphine on the tee in golden light, nine swords hanging point-down from a ring of light around her."><figcaption><b>Seraphine</b><strong>Armor of the Dawn.</strong> Her nine swords circle her again, level and centred on her. They used to sit off-centre and cut through her.</figcaption></figure>
+      <figure class="shot"><img src="img/a2-landcam.jpg" width="1280" height="720" loading="lazy" alt="In-game: the landing camera on Crystal Mere. The view looks back from beside the green, the flag in front, as the ball comes down over the gallery and the pink trees."><figcaption><b>New</b><strong>Landing camera.</strong> On a plain shot to open ground the view cuts ahead and the ball comes down in front of you. It stays off for ability shots, woods and out of bounds. It has its own switch under Settings, Gameplay.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-perf">
+        <li><strong>Graded approach calls (new).</strong> A shot that finds the green is called by how close it finishes: Stone Dead, Tight! or On the Green, with the feet left to the pin.</li>
+        <li><strong>Banners no longer stack.</strong> An ability's title drew over the drive distance, and the shot count drew over the Warp Stone's dice card.</li>
+        <li><strong>The camera no longer ends up inside a tree.</strong> Trees and bushes thin away as the camera nears them.</li>
+        <li><strong>Arcane Blink</strong> could drop the Archmage under a pine in deep rough. It now looks for fairway near its spot, and never puts him nearer the pin than before.</li>
+        <li><strong>Spire of Glass</strong> sinks as soon as he has struck, not in front of the next player's camera.</li>
+        <li><strong>Wyrm of the Pit:</strong> the camera stands further back and the whole dragon is in frame.</li>
+        <li><strong>Hellforged Driver and Spawn of Malgrath:</strong> the ball grows into a meteor, and the follow camera now stays outside it.</li>
+        <li><strong>Haunted Green:</strong> the ghosts keep clear of the camera on a short putt.</li>
+        <li><strong>Glacier Run</strong> lays pale, ragged ice in place of a hard white slab. <strong>The meteor's scorch</strong> has round sparks and glowing cracks in place of bright squares.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap notes">
+    <div class="plate"><span class="plate-n">05</span><div class="plate-t"><h2>Patch notes</h2><span class="label">Everything since the 24 November update</span></div></div>
+
+    <h3 class="split"><span class="where in">In Test Build 20</span> Packaged on 24 November</h3>
+
+    <div class="group c-new">
+      <div><span class="chip">New</span><h3>Added</h3><div class="count">5 additions</div></div>
+      <ul>
+        <li><strong>The Starfall Isles (hole 11) are the Archmage's home.</strong> The Earth is gone from the sky. In its place: the Great Portal, his tower, three libraries, two orreries and an apprentice.</li>
+        <li><strong>New dragons,</strong> modelled in flight and rigged: fire, frost, astral and gold.</li>
+        <li><strong>New giant eagles</strong> on Stormcrown Aerie, with standing, take-off, flying, gliding and hovering motions.</li>
+        <li><strong>A celebration for each champion</strong> when their ball drops.</li>
+        <li><strong>Flags wave.</strong> The pin's flag turns down the game's wind and moves with its strength. The banners on the Aerie's nests whip in a wind that never drops.</li>
+      </ul>
+    </div>
+
+    <div class="group c-perf">
+      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">9 changes</div></div>
+      <ul>
+        <li><strong>Gloomgate Vale (hole 4) is laid out again:</strong> a winding fairway over four rises, a cut across it, and a two-tier green. Its water is now sludge.</li>
+        <li><strong>Dragon's Spine (hole 2):</strong> the volcano ring and the mesas stand at the edge of the ground, and the gap between is filled with spires, lit mushrooms, ribs and lava light.</li>
+        <li><strong>Lobby line-up:</strong> the champions stand where the camera can see all of them, on every hole. Small things in the way are hidden while the lobby is up.</li>
+        <li><strong>Lobby player icons</strong> are lit and captured again. They had looked half-drawn, then washed out.</li>
+        <li><strong>Starshard Arrow scatters wider:</strong> the five pieces fall within 13% of the carry (12 to 30 yards), up from 7.5%.</li>
+        <li><strong>The swing meter runs 8% slower.</strong></li>
+        <li><strong>The putting line</strong> draws about 70% of the way from the ball to the hole.</li>
+        <li><strong>Menu music is louder</strong> and plays through every screen before a match.</li>
+        <li><strong>The logo</strong> is the original art with its edges cleaned and its smudges removed. On the title it sits lower and the buttons sit higher.</li>
+      </ul>
+    </div>
+
+    <div class="group c-fix">
+      <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">5 fixes</div></div>
+      <ul>
+        <li><strong>The "wall" on the far horizon.</strong> On every hole the cloud was smeared straight down in streaks where sky met ground. The sky now curves over a round world.</li>
+        <li><strong>Eagle nests hung in the air</strong> on Stormcrown Aerie. They stand on the ground.</li>
+        <li><strong>The Vale's temple:</strong> its stair and fountain overhung empty air. There is ground under them now.</li>
+        <li><strong>Clouds raced</strong> on the Vale, Stormcrown Aerie and Hall of the Fallen. They drift slower.</li>
+        <li><strong>Small interface faults:</strong> "1St Shot" reads "1st Shot", the score table no longer stretches across the screen, and the pin marker is drawn as one clean shape.</li>
+      </ul>
+    </div>
+
+    <h3 class="split"><span class="where dev">Since Test Build 20</span> In the development build</h3>
+
+    <div class="group c-new">
+      <div><span class="chip">New</span><h3>Added</h3><div class="count">5 additions</div></div>
+      <ul>
+        <li><strong>Eighteen champion skins,</strong> two for each champion, with a row on the champion card and over your lobby plate to choose one. A message tells you when you earn one.</li>
+        <li><strong>Landing camera,</strong> with a switch under Settings, Gameplay.</li>
+        <li><strong>Graded approach calls:</strong> Stone Dead, Tight! and On the Green, with the distance left in feet.</li>
+        <li><strong>A second menu song.</strong> The two take turns: when one ends the other starts.</li>
+        <li><strong>Eight coast mountains</strong> round the World Turtle.</li>
+      </ul>
+    </div>
+
+    <div class="group c-perf">
+      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">8 changes</div></div>
+      <ul>
+        <li><strong>Halls of the Great Forge:</strong> a far larger hall, taller hammer gantries, and a corner map fitted to the course.</li>
+        <li><strong>The World Turtle:</strong> the fairway cut into his shell, his head turned back, a faster swim, an older-looking shell.</li>
+        <li><strong>The Giant's Feast:</strong> a winding table runner with folds in the cloth.</li>
+        <li><strong>The crowd reacts less often</strong> after shots and abilities. In a test round on the Great Forge, 5 of 14 reactions were let through.</li>
+        <li><strong>Seraphine's swords</strong> circle her, centred and clear of her body.</li>
+        <li><strong>Computer golfers plan with what they have armed.</strong> They allow for a power boost, lay up after a lost ball, and Malgrath keeps Spawn of Malgrath for holes long enough to want it.</li>
+        <li><strong>Aurora Fjord (hole 15):</strong> the green was a dark patch at night. It has a soft pool of aurora light.</li>
+        <li><strong>The Starfall Isles:</strong> an old ring-shaped landmark was showing as a black cut-out in front of the Great Portal. It is removed.</li>
+      </ul>
+    </div>
+
+    <div class="group c-fix">
+      <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">6 fixes</div></div>
+      <ul>
+        <li><strong>The computer golfer hit out of bounds five times running</strong> on The Colosseum of Kings and took a 10. It was hitting harder after every lost ball. It now makes par there.</li>
+        <li><strong>Banners drawn on top of each other</strong> when an ability, a drive distance and a dice card came up together.</li>
+        <li><strong>Cameras inside trees, boulders and the gallery</strong> on several abilities and on the landing camera.</li>
+        <li><strong>A meteor ball swallowed the follow camera</strong> for a frame.</li>
+        <li><strong>Ghosts across the lens</strong> on a short putt under Haunted Green.</li>
+        <li><strong>"Her own ball"</strong> in the message when the Archmage plays a plundered Starshard Arrow. It says "his".</li>
+      </ul>
+    </div>
+
+    <div class="group c-tool">
+      <div><span class="chip">Under the hood</span><h3>Testing</h3><div class="count">4 checks</div></div>
+      <ul>
+        <li><strong>All 36 abilities were filmed in play</strong> against a computer rival. The changed ones were filmed again after their fixes, except the four listed under Not yet verified.</li>
+        <li><strong>Holes 9 to 18 were each played start to finish</strong> by computer golfers in the development build. Every hole completed, with no hang.</li>
+        <li><strong>Skins:</strong> an eighteen-hole round was run against a scratch save file to check both unlock rules. No test wrote to a player's own save.</li>
+        <li><strong>Menu songs:</strong> 13 hand-overs in a row in a shortened run, the two songs in turn each time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<figure class="band">
+  <img src="img/k-vista.jpg" width="1600" height="894" loading="lazy" alt="Floating islands chained together above a golden storm: a temple isle, a volcano, and an ice shelf under an aurora.">
+  <figcaption><div class="wrap credit">Art from the opening cinematic</div></figcaption>
+</figure>
+
+<section id="frames">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">06</span><div class="plate-t"><h2>Frame rates</h2><span class="label">Measured in the packaged builds</span></div></div>
+    <p class="tagline"><span class="where in">Test Builds 19 and 20</span></p>
+    <p class="intro">These are tee views in the packaged game: the camera at the tee for 25 seconds, at 1640&times;920 with the frame rate uncapped. It is a lighter test than the whole-hole scorecard in the <a href="update-2026-11-24.html#scorecard">24 November update</a>, so the two sets of numbers do not compare.</p>
+    <ol class="card tee">
+      <li class="row head"><span>Hole</span><span>Name</span><span class="axis"><span style="left:0">0</span><span style="left:25%">60</span><span style="left:50%">120</span><span style="left:75%">180</span></span><span class="v">Frames a second</span><span class="d">Build</span></li>
+      <li class="row" style="--a:136"><span class="n">1</span><span class="nm">Elderwood Gate</span><span class="bar"><i class="g"></i></span><span class="v"><b>136</b></span><span class="d even">19</span></li>
+      <li class="row" style="--a:168"><span class="n">2</span><span class="nm">Dragon's Spine</span><span class="bar"><i class="g"></i></span><span class="v"><b>168</b></span><span class="d even">20</span></li>
+      <li class="row" style="--a:181"><span class="n">4</span><span class="nm">Gloomgate Vale</span><span class="bar"><i class="g"></i></span><span class="v"><b>181</b></span><span class="d even">20</span></li>
+      <li class="row" style="--a:155"><span class="n">5</span><span class="nm">Ironforge Deep</span><span class="bar"><i class="g"></i></span><span class="v"><b>155</b></span><span class="d even">20</span></li>
+      <li class="row" style="--a:143"><span class="n">7</span><span class="nm">Vale of Falling Waters</span><span class="bar"><i class="g"></i></span><span class="v"><b>143</b></span><span class="d even">20</span></li>
+      <li class="row" style="--a:170"><span class="n">10</span><span class="nm">The Colosseum of Kings</span><span class="bar"><i class="g"></i></span><span class="v"><b>170</b></span><span class="d even">19</span></li>
+      <li class="row" style="--a:224"><span class="n">11</span><span class="nm">The Starfall Isles</span><span class="bar"><i class="g"></i></span><span class="v"><b>224</b></span><span class="d even">20</span></li>
+      <li class="row" style="--a:175"><span class="n">13</span><span class="nm">Stormcrown Aerie</span><span class="bar"><i class="g"></i></span><span class="v"><b>175</b></span><span class="d even">20</span></li>
+      <li class="row" style="--a:208"><span class="n">14</span><span class="nm">Hall of the Fallen</span><span class="bar"><i class="g"></i></span><span class="v"><b>208</b></span><span class="d even">19</span></li>
+      <li class="row" style="--a:228"><span class="n">16</span><span class="nm">Halls of the Great Forge<small>Reworked since</small></span><span class="bar"><i class="g"></i></span><span class="v"><b>228</b></span><span class="d even">19</span></li>
+      <li class="row" style="--a:125"><span class="n">17</span><span class="nm">The Giant's Feast<small>Reworked since</small></span><span class="bar"><i class="g"></i></span><span class="v"><b>125</b></span><span class="d even">19</span></li>
+      <li class="row" style="--a:198"><span class="n">18</span><span class="nm">The World Turtle<small>Reworked since</small></span><span class="bar"><i class="g"></i></span><span class="v"><b>198</b></span><span class="d even">19</span></li>
+    </ol>
+    <p class="fine"><strong>What is not measured.</strong> Holes 16, 17 and 18 were timed before their rework, and the Great Forge is now much larger. Since Test Build 20 the material on every model was also changed so that trees can thin away near the camera. No hole has been timed again after either change.</p>
+  </div>
+</section>
+
+<section id="gaps" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">07</span><div class="plate-t"><h2>Not yet verified</h2><span class="label">What to watch for</span></div></div>
+    <div class="gaps">
+      <div class="gap"><h3>Test Build 20 had no full play test</h3><p>Its title screen and six tee views were checked and nothing crashed. The automated round was started three times and stopped each time, so it never finished on the final build.</p></div>
+      <div class="gap"><h3>Nothing since is packaged</h3><p>Sections 01, 02 and 04 are in the development build only. They have not been built into a download or timed.</p></div>
+      <div class="gap"><h3>Four ability changes not seen</h3><p>The Pit Fight camera held inside the stakes, Stormtalon's camera kept above ground, the Cyclone's funnel, and the landing camera's rule for deep rough were changed but did not come up in a test clip.</p></div>
+      <div class="gap"><h3>Skins online</h3><p>A joining player's skin shows on the host's screen. Their birdie count was followed over one hole only, and nobody has yet earned a skin in a real round.</p></div>
+      <div class="gap"><h3>Menu songs, by ear</h3><p>The hand-over between the two songs was tested in a shortened run and by meter. Nobody has listened to a whole song end and the next begin.</p></div>
+      <div class="gap"><h3>First picks</h3><p>The skin names, the five-birdie rule and the abilities' numbers are first picks. If a skin is too easy or too hard to earn, or an ability is never worth pressing, say so.</p></div>
+      <div class="gap"><h3>Two abilities online</h3><p>Hellgate and Crater Cup have still been played on one machine only.</p></div>
+      <div class="gap"><h3>Elderwood Gate hang</h3><p>A rare graphics-driver hang in the first seconds of hole 1 is still open on the development build.</p></div>
+      <div class="gap"><h3>The Colossus has no voice</h3><p>His heckles on Throne of Ash are still subtitles. The lines are not recorded.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="art"><img src="img/k-green.jpg" width="1600" height="894" loading="lazy" alt="A golf ball rolling toward a golden cup at sunset while a dragon crosses the sky."></div>
+  <div class="wrap sign">
+    <img src="img/logo3.png" width="1210" height="234" loading="lazy" alt="Realmbreaker Golf">
+    <div class="tour">Tour of the Shattered Realms</div>
+    <div class="soon">Coming soon</div>
+    <p class="meta">Dev update &nbsp;&middot;&nbsp; 25 November 2026 &nbsp;&middot;&nbsp; Earlier: <a href="update-2026-11-24.html">24 November update</a> (the nine kits, all 36 abilities) &nbsp;&middot;&nbsp; <a href="test18.html">Test Build 18 patch notes</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

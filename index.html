@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Realmbreaker Golf: Dev Update, 25 November 2026</title>
-<meta name="description" content="Test Build 20 and after: two skins to earn for every champion, the three newest holes reworked, the Archmage's home, new dragons, and a review of all 36 abilities.">
+<title>Realmbreaker Golf: Dev Update, 30 November 2026</title>
+<meta name="description" content="Test Build 27: reactions on a rival's swing, the Goblin's Hollow shop, replay and photo mode, a new online lobby with any holes in any order, rebuilt menus, and a smaller download.">
 <meta name="theme-color" content="#f2c75b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Realmbreaker Golf">
-<meta property="og:title" content="Dev Update: eighteen skins, three holes reworked">
-<meta property="og:description" content="Eighteen champion skins to earn, the Great Forge, the Giant's Feast and the World Turtle reworked, the Archmage's home on the Starfall Isles, new dragons, a landing camera, and every ability reviewed.">
+<meta property="og:title" content="Dev Update: the golf is a duel now">
+<meta property="og:description" content="Test Build 27: nine reactions to play on a rival's swing, a shop in a swamp after the ninth hole, best-shot replay, photo mode, a chat box, rebuilt menus and settings, and a download a gigabyte smaller.">
 <meta property="og:url" content="https://capitolreal.github.io/realmbreaker-patch-notes/">
-<meta property="og:image" content="https://capitolreal.github.io/realmbreaker-patch-notes/img/d2-hero.jpg">
+<meta property="og:image" content="https://capitolreal.github.io/realmbreaker-patch-notes/img/t27-hero.jpg">
 <meta property="og:image:width" content="1640">
 <meta property="og:image:height" content="585">
 <meta name="twitter:card" content="summary_large_image">
@@ -279,7 +279,6 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
   .build{font-size:11px}
   .hero .label{letter-spacing:.07em;font-size:12px}
 }
-
 /* ---- 25 November 2026: where a change lives, skins, tee-view table ---- */
 .where{display:inline-block;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1.3;padding:4px 9px 3px;border-radius:3px;white-space:nowrap;vertical-align:middle}
 .where.in{color:#17120a;background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
@@ -310,7 +309,18 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
 .tee .row .d.even{font-style:normal}
 
 @media (max-width:760px){.skins{grid-template-columns:1fr}.skin,.skin:last-child:nth-child(odd){grid-column:auto}.tagline{margin-top:-8px}}
-/*PAST-TAB*/
+
+/* ---- 30 November 2026: reactions, shop items, size chart ---- */
+.react .gap,.items .gap{border-left-color:var(--gold)}
+.react .gap .label{display:block;margin:-2px 0 6px;font-size:12.5px;color:var(--gold)}
+.items{grid-template-columns:repeat(4,minmax(0,1fr))}
+.items .gap h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.items .gap h3 i{font-style:normal;font-weight:900;color:var(--gold-hi);white-space:nowrap}
+.intro kbd,.shot figcaption kbd,.fine kbd{font-family:inherit;font-weight:700;font-size:.82em;color:#17120a;background:var(--ink);border-radius:4px;padding:1px 7px 0;margin:0 2px}
+.size .bar::after{display:none}
+.lede a{color:var(--gold-hi);text-underline-offset:3px}
+@media (max-width:980px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.items{grid-template-columns:1fr}}/*PAST-TAB*/
 .past{display:inline-flex;align-items:center;gap:7px;margin-left:10px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1;color:#0b1620;background:linear-gradient(180deg,#bfdcf3,#8fbbe0);padding:6px 11px 5px;border-radius:3px;white-space:nowrap;text-decoration:none;box-shadow:0 0 0 1px rgba(143,187,224,.35),0 4px 14px rgba(143,187,224,.18);transition:filter .15s,transform .15s}
 .past::before{content:"";width:6px;height:6px;background:#0b1620;transform:rotate(45deg)}
 .past:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -325,231 +335,263 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
   <div class="wrap">
     <a href="#top" aria-label="Realmbreaker Golf, top of page"><img src="img/logo3.png" width="1210" height="234" alt="Realmbreaker Golf"></a>
     <nav aria-label="Sections">
-      <a href="#watch">Watch</a>
-      <a href="#skins">Skins</a>
-      <a href="#holes">Holes</a>
-      <a href="#starfall">Starfall</a>
-      <a href="#play">Play</a>
+      <a href="#duel">Duel</a>
+      <a href="#hollow">Hollow</a>
+      <a href="#online">Online</a>
+      <a href="#screen">Screen</a>
       <a href="#notes">Notes</a>
       <a href="#gaps">To check</a>
     </nav>
-    <span class="build">Dev Update</span>
+    <span class="build">Test Build 27</span>
     <a class="past" href="updates.html">Past updates</a>
   </div>
 </div>
 
 <header class="hero" id="top">
   <div class="hero-art">
-    <img src="img/d2-hero.jpg" width="1640" height="585" alt="In-game: the World Turtle from above. A fairway is cut into his mossy shell, and his head is turned back toward the tee.">
+    <img src="img/t27-hero.jpg" width="1640" height="585" alt="In-game: the Goblin's Hollow at night. A market stall grown out of a giant stump glows with lanterns in a misty swamp; a champion and her goblin caddie stand before it.">
   </div>
   <div class="wrap hero-copy">
-    <div class="label">Dev update &nbsp;&middot;&nbsp; 25 November 2026 &nbsp;&middot;&nbsp; Test Build 20 and after</div>
-    <h1>Eighteen skins.<br><em>Three holes reworked.</em></h1>
-    <p class="lede">Test Build 20 was packaged on 24 November. Since then every champion has gained two skins to earn, the three newest holes have been reworked, and all 36 abilities have been filmed, reviewed and tidied.</p>
-    <p class="notice"><strong>Two labels on this page.</strong> <span class="where in">In Test Build 20</span> is in the packaged build. <span class="where dev">Since Test Build 20</span> is in the development build and ships in the next test build.</p>
+    <div class="label">Dev update &nbsp;&middot;&nbsp; 30 November 2026 &nbsp;&middot;&nbsp; Test Build 27</div>
+    <h1>The golf is<br><em>a duel now.</em></h1>
+    <p class="lede">Four days ago <a href="whats-next.html">The Road Ahead</a> listed what would be built next. Most of it is built: you can spoil a rival's swing, shop in a swamp after the ninth hole, replay the best shot, and choose the holes and their order online. It is all in Test Build 27, packaged on 30 November.</p>
+    <p class="notice"><strong>One label on this page.</strong> <span class="where in">In Test Build 27</span> is in the packaged build. Everything here carries it, except one small fix made after packaging, marked <span class="where dev">Since Test Build 27</span>.</p>
 
     <div class="stats">
-      <div class="stat"><b>18</b><span class="label">New skins</span><small>two for each of the nine champions</small></div>
-      <div class="stat"><b>3</b><span class="label">Holes reworked</span><small>the Great Forge, the Giant's Feast, the World Turtle</small></div>
-      <div class="stat"><b>36</b><span class="label">Abilities reviewed</span><small>each one filmed in play, the faults fixed</small></div>
-      <div class="stat"><b><span>10</span><i>&rarr;</i>5</b><span class="label">Computer's score, hole 10</span><small>it no longer hits out of bounds five times running</small></div>
+      <div class="stat"><b>9</b><span class="label">Reactions</span><small>one for each champion, played on a rival's swing</small></div>
+      <div class="stat"><b>8</b><span class="label">Items at the Hollow</span><small>buy one after the ninth hole, use it once</small></div>
+      <div class="stat"><b>7</b><span class="label">Settings tabs</span><small>graphics presets, key rebinding, accessibility</small></div>
+      <div class="stat"><b><span>13.95</span><i>&rarr;</i>12.88</b><span class="label">Download, GB</span><small>46 unused models and old files left out</small></div>
     </div>
   </div>
 </header>
 
-<section id="watch" style="padding:clamp(36px,5vw,64px) 0 0">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">&#9654;</span><div class="plate-t"><h2>Watch the update</h2><span class="label">1 min 33 s &nbsp;&middot;&nbsp; in-game footage, narrated</span></div></div>
-    <video controls preload="metadata" playsinline poster="video/update-2026-11-25-poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"><source src="video/update-2026-11-25.mp4" type="video/mp4"></video>
-  </div>
-</section>
-
 <main>
 
-<section id="skins">
+<section id="duel">
   <div class="wrap">
-    <div class="plate"><span class="plate-n">01</span><div class="plate-t"><h2>Champion skins</h2><span class="label">Two more looks for every champion</span></div></div>
-    <p class="tagline"><span class="where dev">Since Test Build 20</span></p>
-    <p class="intro">Each champion has two new outfits. They are new models, not recolours, and each keeps to its champion's theme. You earn them by playing that champion.</p>
+    <div class="plate"><span class="plate-n">01</span><div class="plate-t"><h2>Reactions</h2><span class="label">One key while a rival swings</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">While a rival stands over a full shot, press <kbd>Y</kbd> to play your champion's reaction on that one stroke. Each champion has their own. The rival sees what hit them before they swing, and every player's screen flies the same ball.</p>
     <div class="rules">
-      <div class="rule r-a"><h3>Second look</h3><p>Five birdies or better with that champion, counted across any rounds.</p></div>
-      <div class="rule r-p"><h3>Third look</h3><p>A full eighteen-hole round under par with that champion.</p></div>
-      <div class="rule r-s"><h3>Kept between builds</h3><p>Progress is saved outside the game folder, so a new test build does not wipe what you have earned.</p></div>
+      <div class="rule r-a"><h3>Three a round</h3><p>Each golfer has three reactions for the whole round.</p></div>
+      <div class="rule r-p"><h3>One on a stroke</h3><p>Only one reaction lands on a stroke, and a golfer can be hit at most once a hole.</p></div>
+      <div class="rule r-s"><h3>Never on the green</h3><p>Putts are left alone. So are ability scenes and the hole's opening.</p></div>
     </div>
-    <div class="skins">
-      <figure class="skin"><figcaption><h3>Sylvara Moonbrook</h3><span class="label">Elf Ranger</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-elf-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Sylvara Moonbrook on the tee in her original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-elf-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Sylvara Moonbrook on the tee in her Autumn Court skin."><b>Autumn Court</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-elf-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Sylvara Moonbrook on the tee in her Moonlit Huntress skin."><b>Moonlit Huntress</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Malgrath the Unbound</h3><span class="label">Demon Warlord</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-demon-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Malgrath the Unbound on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-demon-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Malgrath the Unbound on the tee in his Ashen Tyrant skin."><b>Ashen Tyrant</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-demon-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Malgrath the Unbound on the tee in his Voidflame skin."><b>Voidflame</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Brokk Ironbeard</h3><span class="label">Dwarf Forgemaster</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-dwarf-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Brokk Ironbeard on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-dwarf-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Brokk Ironbeard on the tee in his Forge-Master skin."><b>Forge-Master</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-dwarf-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Brokk Ironbeard on the tee in his Mithril King skin."><b>Mithril King</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Grukka Bonecrusher</h3><span class="label">Orc Brute</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-orc-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Grukka Bonecrusher on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-orc-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Grukka Bonecrusher on the tee in his Bone Clan skin."><b>Bone Clan</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-orc-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Grukka Bonecrusher on the tee in his Iron Horde skin."><b>Iron Horde</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Vex the Hollow King</h3><span class="label">Undead Lich</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-lich-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Vex the Hollow King on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-lich-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Vex the Hollow King on the tee in his Bone Cardinal skin."><b>Bone Cardinal</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-lich-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Vex the Hollow King on the tee in his Emerald King skin."><b>Emerald King</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Archmage Thalorin</h3><span class="label">Wizard</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-wizard-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Archmage Thalorin on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-wizard-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Archmage Thalorin on the tee in his Royal Astronomer skin."><b>Royal Astronomer</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-wizard-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Archmage Thalorin on the tee in his White Wizard skin."><b>White Wizard</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Seraphine Dawnblade</h3><span class="label">Paladin</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-paladin-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Seraphine Dawnblade on the tee in her original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-paladin-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Seraphine Dawnblade on the tee in her Knight of the Rose skin."><b>Knight of the Rose</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-paladin-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Seraphine Dawnblade on the tee in her Dusk Templar skin."><b>Dusk Templar</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Fenrik Ashmane</h3><span class="label">Werewolf</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-wolf-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Fenrik Ashmane on the tee in his original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-wolf-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Fenrik Ashmane on the tee in his Winter Tracker skin."><b>Winter Tracker</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-wolf-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Fenrik Ashmane on the tee in his Blood Moon Alpha skin."><b>Blood Moon Alpha</b><span>Under par</span></div></div></figure>
-      <figure class="skin"><figcaption><h3>Emra the Stormtalon</h3><span class="label">Avian Valkyrie</span></figcaption><div class="looks"><div class="look l1"><img src="img/s-emra-0.jpg" width="450" height="600" loading="lazy" alt="In-game: Emra the Stormtalon on the tee in her original outfit."><b>Original</b><span>Default</span></div><div class="look l2"><img src="img/s-emra-1.jpg" width="450" height="600" loading="lazy" alt="In-game: Emra the Stormtalon on the tee in her Sunhawk skin."><b>Sunhawk</b><span>5 birdies</span></div><div class="look l3"><img src="img/s-emra-2.jpg" width="450" height="600" loading="lazy" alt="In-game: Emra the Stormtalon on the tee in her Tempest Raven skin."><b>Tempest Raven</b><span>Under par</span></div></div></figure>
+    <div class="gaps react">
+      <div class="gap"><h3>Blinding Dawn</h3><span class="label">Seraphine</span><p>The rival's miss goes twice as wide. A perfect strike is still perfect.</p></div>
+      <div class="gap"><h3>Brimstone</h3><span class="label">Malgrath</span><p>The stroke flies short: about 15 yards off a drive.</p></div>
+      <div class="gap"><h3>Cave-In</h3><span class="label">Brokk</span><p>Their lie plays like rough.</p></div>
+      <div class="gap"><h3>Dead Hand</h3><span class="label">Vex</span><p>The ball dies where it lands.</p></div>
+      <div class="gap"><h3>Twist of Fate</h3><span class="label">Archmage Thalorin</span><p>The shot hooks hard.</p></div>
+      <div class="gap"><h3>Moonblind</h3><span class="label">Sylvara</span><p>The rival aims with no landing ring.</p></div>
+      <div class="gap"><h3>Winter's Bite</h3><span class="label">Fenrik</span><p>Frozen hands: the stroke comes out low.</p></div>
+      <div class="gap"><h3>Headwind</h3><span class="label">Emra</span><p>A gale in their face.</p></div>
+      <div class="gap"><h3>War Cry</h3><span class="label">Grukka</span><p>Startled: the stroke flies long.</p></div>
     </div>
-    <p class="fine"><strong>In-game, development build.</strong> Each champion is shown on the tee of The Two Trees. The skin names are working names. Emra's wings change colour with her skin; the clubs, the Archmage's staff and Fenrik's beast form do not change yet.</p>
     <div class="shots" style="margin-top:30px">
-      <figure class="shot"><img src="img/u2-skinrow.jpg" width="1640" height="920" loading="lazy" alt="In-game: the champion select screen. A row at the foot of the champion card reads Autumn Court, locked, five birdies with this champion, 0 of 5."><figcaption><b>Champion select</b>A row on the champion card steps through the looks. A locked one can still be looked at, and the card says in one line what earns it.</figcaption></figure>
-      <figure class="shot"><img src="img/u2-lobbyskin.jpg" width="1280" height="720" loading="lazy" alt="In-game: the online lobby. Sylvara stands by the water in her Autumn Court skin, with a row over her player plate naming the skin."><figcaption><b>Lobby</b>Online, the same row sits over your own plate, and the other players see the look you picked.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-react.jpg" width="1640" height="920" loading="lazy" alt="In-game: a rival lines up a shot. A red bar at the foot of the screen reads Y, Blinding Dawn, on Vex, their miss goes twice as wide, with three dots for the uses left."><figcaption><b>In Test Build 27</b>The bar comes up while a rival is lining up. The dots are the reactions you have left.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-setup.jpg" width="1054" height="593" loading="lazy" alt="In-game: the host's Game Setup sheet. Rows for the course, scoring with Stroke Play, Match Play and Bounties, the caddie, mini-games and the shot clock."><figcaption><b>Also new</b><strong>Match play and Bounties.</strong> Two optional ways to score a round, beside stroke play, chosen on the Game Setup sheet. And beating a champion on their home hole now calls it: REALM BROKEN.</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section id="holes" class="alt">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">02</span><div class="plate-t"><h2>Three holes pushed further</h2><span class="label">Holes 16, 17 and 18, second pass</span></div></div>
-    <p class="tagline"><span class="where dev">Since Test Build 20</span></p>
-    <p class="intro">The three newest holes were playable in Test Build 20 but not finished. Each has had a second pass.</p>
-    <div class="holes">
-      <figure class="hole"><img src="img/h2-turtle.jpg" width="1280" height="720" loading="lazy" alt="In-game: a fairway sunk between the plates of a giant turtle's shell, with palms, a ruined tower and a hillside town beyond."><figcaption><div class="hn"><i>18</i><h3>The World Turtle</h3></div><span class="label">Reworked &nbsp;&middot;&nbsp; Par 4</span><p>The fairway is now dug into his shell, between plates grown over with moss, and the green lies in a bowl by his neck. He carries his head turned back, one eye on the players. He swims faster, and sea-green light shows in the seams of the shell.</p></figcaption></figure>
-      <figure class="hole"><img src="img/h2-forge.jpg" width="1280" height="720" loading="lazy" alt="In-game: a tee inside a vast mountain hall, a paved bridge running under a hammer gantry between colossal gold statues of dwarf kings."><figcaption><div class="hn"><i>16</i><h3>Halls of the Great Forge</h3></div><span class="label">Reworked &nbsp;&middot;&nbsp; Par 5 &nbsp;&middot;&nbsp; Brokk's home</span><p>The hall is far larger: eleven carved pillars up through the roof, colossal kings along the ledges, and a causeway behind the great doors. The hammer gantries are twice as tall and the hammers lift 40 yards, so there is room to aim a shot under them.</p></figcaption></figure>
-      <figure class="hole"><img src="img/h2-feast.jpg" width="1280" height="720" loading="lazy" alt="In-game: a giants' banquet table from above. A white cloth runner winds between loaves, goblets and plates to a green on a silver dish."><figcaption><div class="hn"><i>17</i><h3>The Giant's Feast</h3></div><span class="label">Reworked &nbsp;&middot;&nbsp; Par 4</span><p>The table was a straight line. The cloth runner now winds down it as a double dog-leg, round a great loaf in the middle, with folds in the cloth for ridges. The pool and two loaves were moved off the line, so a straight drive no longer hits bread or finds the water.</p></figcaption></figure>
-    </div>
-    <div class="shots three">
-      <figure class="shot"><img src="img/h2-turtle-top.jpg" width="1600" height="900" loading="lazy" alt="In-game: the turtle from high above, swimming through blue water. The course is a green strip up the middle of his mossy shell, and his head is turned back."><figcaption><b>The World Turtle</b>From above. The tee is at his tail and the green is by his neck.</figcaption></figure>
-      <figure class="shot"><img src="img/h2-coast.jpg" width="1600" height="900" loading="lazy" alt="In-game: a steep green coastal mountain with a town built up its side, seen across the sea from the turtle's shell."><figcaption><b>The coast</b>He now swims past eight coast mountains with towns built up their sides. They were modelled from a concept painting.</figcaption></figure>
-      <figure class="shot"><img src="img/h2-forge-deep.jpg" width="1280" height="720" loading="lazy" alt="In-game: inside the forge hall. A tall stone gantry holds a hammer in front of a colossal statue; beside it hang a chain, a crucible and a carved stone face lit from within."><figcaption><b>The Great Forge</b>A hammer gantry at its new height, seen across the molten metal.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="starfall">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">03</span><div class="plate-t"><h2>The Archmage's home</h2><span class="label">And the rest of Test Build 20</span></div></div>
-    <p class="tagline"><span class="where in">In Test Build 20</span></p>
-    <p class="intro">Hole 11 was rebuilt as the Archmage's home, a pocket of space outside the world. The dragons and the giant eagles were made again so that they fly properly, and two older holes were filled out.</p>
-    <div class="shots">
-      <figure class="shot"><img src="img/h2-portal.jpg" width="1280" height="720" loading="lazy" alt="In-game: a huge golden ring set with glowing runes stands in a starry void. Through it are floating islands, waterfalls and a volcano. A domed tower stands before it."><figcaption><b>The Starfall Isles</b>The Great Portal is 1,700 yards across and shows the shattered realms from the opening cinematic. His tower, three drifting libraries and two orreries stand round the hole.</figcaption></figure>
-      <figure class="shot"><img src="img/c2-dragon.jpg" width="1280" height="720" loading="lazy" alt="In-game: a purple dragon in level flight against the stars, wings spread, with a second dragon behind it."><figcaption><b>New dragons</b>The old dragons were upright sculptures that could only wobble. The new ones were modelled in level flight and given skeletons, so their wings beat and glide.</figcaption></figure>
-      <figure class="shot"><img src="img/c2-eagle.jpg" width="1280" height="720" loading="lazy" alt="In-game: a giant eagle gliding over a sea of cloud, wings spread and white tail fanned."><figcaption><b>Giant eagles</b>The eagles of Stormcrown Aerie stand on their peaks, take off, fly, glide and hover, each with its own motion.</figcaption></figure>
-      <figure class="shot"><img src="img/h2-spine.jpg" width="1280" height="720" loading="lazy" alt="In-game: the tee of Dragon's Spine. Malgrath stands on dark ground beside a giant ribcage, with glowing mushrooms, lava light and volcanoes close behind."><figcaption><b>Dragon's Spine</b>The volcano ring and the mesas were moved in to the edge of the ground, and the gap was filled with spires, lit mushrooms, ribs and lava light.</figcaption></figure>
-    </div>
-    <p class="fine"><strong>About the pictures.</strong> Every picture on this page was taken in the 25 November development build. The ones in this section show Test Build 20's content as it looks today.</p>
     <div class="notes" style="margin-top:34px">
       <ul class="c-new">
-        <li><strong>An apprentice</strong> lives on the Starfall Isles. He greets you, points the way on each turn and works the teleport.</li>
-        <li><strong>Four dragons</strong> use the new rig: fire and frost, and an astral and a gold one that circle the Starfall Isles.</li>
-        <li><strong>A celebration for every champion</strong> when their ball drops. The Archmage moonwalks.</li>
-        <li><strong>Gloomgate Vale</strong> is laid out again: a winding fairway over four rises, and a two-tier green.</li>
+        <li><strong>The wager.</strong> Put 20 gold on the next hole: par or better pays 40, a birdie pays 100.</li>
+        <li><strong>The putting read.</strong> A pulse of arrows runs downhill across the green, and the panel says how far a full shot <em>plays</em> once the wind and the slope are counted.</li>
+        <li><strong>The ground matters a little.</strong> Each realm's ground has its own bounce and roll, worth about 3 to 4% on a stroke.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="play" class="alt">
+<section id="hollow" class="alt">
   <div class="wrap">
-    <div class="plate"><span class="plate-n">04</span><div class="plate-t"><h2>Abilities, smoothed</h2><span class="label">A review of all 36, and two ideas from older golf games</span></div></div>
-    <p class="tagline"><span class="where dev">Since Test Build 20</span></p>
-    <p class="intro">Every ability was filmed in play on one hole and the film was read frame by frame. Nine kinds of fault came out of it. The changed abilities were filmed again, except the four listed under <a href="#gaps">Not yet verified</a>.</p>
+    <div class="plate"><span class="plate-n">02</span><div class="plate-t"><h2>The Goblin's Hollow</h2><span class="label">A shop in a swamp, after the ninth hole</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">In a round longer than nine holes, everyone walks into the Hollow together after the ninth. It is its own small level, played in third person. Fenwick keeps the stall. You may buy one thing, and it works once: press <kbd>U</kbd> on the course to use it.</p>
     <div class="shots">
-      <figure class="shot"><img src="img/a2-swords.jpg" width="1280" height="720" loading="lazy" alt="In-game: Seraphine on the tee in golden light, nine swords hanging point-down from a ring of light around her."><figcaption><b>Seraphine</b><strong>Armor of the Dawn.</strong> Her nine swords circle her again, level and centred on her. They used to sit off-centre and cut through her.</figcaption></figure>
-      <figure class="shot"><img src="img/a2-landcam.jpg" width="1280" height="720" loading="lazy" alt="In-game: the landing camera on Crystal Mere. The view looks back from beside the green, the flag in front, as the ball comes down over the gallery and the pink trees."><figcaption><b>New</b><strong>Landing camera.</strong> On a plain shot to open ground the view cuts ahead and the ball comes down in front of you. It stays off for ability shots, woods and out of bounds. It has its own switch under Settings, Gameplay.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-shop.jpg" width="1640" height="920" loading="lazy" alt="In-game: a champion and her goblin caddie stand in a dark swamp before a lantern-lit stall built into a great stump. Eight items sit on cushions along the counter with their prices over them."><figcaption><b>In Test Build 27</b>The Hollow from the packaged build. Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, look with the mouse, and roll the wheel to step nearer the stall.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-hollow2.jpg" width="1640" height="920" loading="lazy" alt="In-game: mist over black water between cypress trees hung with moss, green lights among the trunks."><figcaption><b>The swamp</b>Three kinds of tree, mist on the water, lights among the trunks, and things in the woods you cannot quite make out. Fenwick and Pip both have things to say about the place.</figcaption></figure>
+    </div>
+    <div class="gaps items" style="margin-top:30px">
+      <div class="gap"><h3>Sure-Foot Boots <i>50</i></h3><p>No power lost to rough or sand, one shot.</p></div>
+      <div class="gap"><h3>Stillwind Charm <i>60</i></h3><p>The wind does not touch one shot.</p></div>
+      <div class="gap"><h3>Hourglass Sand <i>80</i></h3><p>The swing meter at half speed, one shot.</p></div>
+      <div class="gap"><h3>Steady Hands <i>90</i></h3><p>A missed strike costs far less, one shot.</p></div>
+      <div class="gap"><h3>Ogre Tonic <i>110</i></h3><p>12% more power on one shot.</p></div>
+      <div class="gap"><h3>Second Wind <i>150</i></h3><p>One spent ability use comes back.</p></div>
+      <div class="gap"><h3>Fury Flask <i>190</i></h3><p>Your Realm Power, full.</p></div>
+      <div class="gap"><h3>Signature Seal <i>240</i></h3><p>One more use of your Signature.</p></div>
+    </div>
+    <p class="fine"><strong>Prices are in gold and are first picks.</strong> They were set by judgment, not from play. If something is never worth buying, or always is, say so.</p>
+  </div>
+</section>
+
+<section id="replay">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">03</span><div class="plate-t"><h2>Replay and photo mode</h2><span class="label">And two things for the long run</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-photo.jpg" width="1280" height="720" loading="lazy" alt="In-game: a picture taken in photo mode over Crystal Mere. Pink and blue crystal trees ring a lit lake, the gallery stands along the fairway, and nothing of the interface is on screen."><figcaption><b>New</b><strong>Photo mode.</strong> <kbd>F8</kbd> takes everything off the screen and frees the camera. Playing alone, the game waits for you. Space or Enter saves the picture to Documents, Realmbreaker Golf, Photos.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-replay.jpg" width="1280" height="720" loading="lazy" alt="In-game: a replay on Throne of Ash. The view follows a drive down the fairway under the words Best shot of the hole, Seraphine drives it 296 yards, with Space to skip at the foot."><figcaption><b>New</b><strong>Best-shot replay.</strong> When a hole ends, its best shot is shown again: a hole-out from off the green, a putt of 18 feet or more, an approach from 60 yards to within 6, or a drive of 280 yards that finds the fairway. This picture is from 27 November, with the older screen around it.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-new">
+        <li><strong>Mastery.</strong> Playing a champion earns points toward five ranks: Initiate, Adept, Veteran, Champion and Realmbreaker. It is a title, nothing more.</li>
+        <li><strong>Tobin's lessons.</strong> The Archmage's apprentice gives four short lessons: the swing, the approach, the putt and the reaction. Backspace ends them.</li>
+        <li><strong>The wheel pulls the view back</strong> on full shots, up to ten metres further back, for a better look down the hole.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="online" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">04</span><div class="plate-t"><h2>Playing online</h2><span class="label">One lobby, any holes, a chat box</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Join and Host both lead to one lobby now. Everyone chooses their champion there, on the same screen, and can see where the others are pointing. The host sets the round from a Game Setup sheet.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-lobby.jpg" width="1280" height="720" loading="lazy" alt="In-game: the online lobby as a guest sees it. Two champions stand by a lake; plates below name the host, still choosing, and the guest, locked in as Seraphine, with two open seats."><figcaption><b>In Test Build 27</b><strong>The lobby,</strong> from the packaged build, as a guest sees it. A champion someone has locked is marked taken for the rest.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-picker.jpg" width="1640" height="920" loading="lazy" alt="In-game: the Holes and Order sheet. Five round kinds across the top and the eighteen holes as tiles that can be switched on and put in order."><figcaption><b>New</b><strong>Holes and order.</strong> Five kinds of round: one hole, three holes, the front nine, the back nine, or all eighteen. Pick which holes, and drag them into the order you want.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-chat.jpg" width="1280" height="720" loading="lazy" alt="In-game, close up: the chat box at the bottom left of the round's screen. A line reads Blinding Dawn, Player on Malgrath, their miss goes twice as wide."><figcaption><b>New</b><strong>Chat.</strong> Press <kbd>/</kbd>, type, press Enter. The box also carries what used to pop up around the screen: who did what, the caddie's remarks, the announcers' lines.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-title.jpg" width="1640" height="920" loading="lazy" alt="In-game: the title screen of Test Build 27. Under Play and Play Online are How to Play, Settings, Full Screen, Quit Game and a new Leaderboard button; the version, 0.27.0, is in the corner."><figcaption><b>In Test Build 27</b><strong>Leaderboard.</strong> A new button on the title screen. Your PC keeps its thirty best eighteen-hole cards, with a filter on every column. The build's number now shows in the corner.</figcaption></figure>
     </div>
     <div class="notes" style="margin-top:34px">
       <ul class="c-perf">
-        <li><strong>Graded approach calls (new).</strong> A shot that finds the green is called by how close it finishes: Stone Dead, Tight! or On the Green, with the feet left to the pin.</li>
-        <li><strong>Banners no longer stack.</strong> An ability's title drew over the drive distance, and the shot count drew over the Warp Stone's dice card.</li>
-        <li><strong>The camera no longer ends up inside a tree.</strong> Trees and bushes thin away as the camera nears them.</li>
-        <li><strong>Arcane Blink</strong> could drop the Archmage under a pine in deep rough. It now looks for fairway near its spot, and never puts him nearer the pin than before.</li>
-        <li><strong>Spire of Glass</strong> sinks as soon as he has struck, not in front of the next player's camera.</li>
-        <li><strong>Wyrm of the Pit:</strong> the camera stands further back and the whole dragon is in frame.</li>
-        <li><strong>Hellforged Driver and Spawn of Malgrath:</strong> the ball grows into a meteor, and the follow camera now stays outside it.</li>
-        <li><strong>Haunted Green:</strong> the ghosts keep clear of the camera on a short putt.</li>
-        <li><strong>Glacier Run</strong> lays pale, ragged ice in place of a hard white slab. <strong>The meteor's scorch</strong> has round sparks and glowing cracks in place of bright squares.</li>
+        <li><strong>For a laggy connection:</strong> the swing gauge now takes a key press at the moment it was pressed, not when the game got round to it, and Settings has a Gauge speed of 100, 90, 80 or 70%.</li>
+        <li><strong>Wrong banner, snapping golfer.</strong> A finished shot could show the wrong score banner and pull the golfer back to where they stood. Fourteen snap-backs in the old test round, none in the new one.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="notes">
-  <div class="wrap notes">
-    <div class="plate"><span class="plate-n">05</span><div class="plate-t"><h2>Patch notes</h2><span class="label">Everything since the 24 November update</span></div></div>
+<section id="menus">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">05</span><div class="plate-t"><h2>Menus and settings</h2><span class="label">Rebuilt, with a first pass at controllers</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Every menu screen was built again on the engine's interface layer. Buttons take a pointer, a keyboard or a pad, and a focus ring shows where you are.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-select.jpg" width="1640" height="920" loading="lazy" alt="In-game: champion select. A champion stands in the scene behind a frosted glass card with their name, abilities and stats, and the row of nine portraits below."><figcaption><b>In Test Build 27</b><strong>Champion select</strong> on frosted glass, with the champion standing in the scene behind it.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-graphics.jpg" width="1640" height="920" loading="lazy" alt="In-game: Settings, the Graphics tab, with a preset row of Low, Medium and High, a frame limit, frame generation switches and a line showing video memory in use."><figcaption><b>In Test Build 27</b><strong>Graphics.</strong> Low, Medium and High, a frame limit from 30 to uncapped, and a line that shows how much of your card's memory the game is using. The preset is chosen for your card the first time.</figcaption></figure>
+    </div>
+    <div class="rules" style="margin-top:30px">
+      <div class="rule r-a"><h3>Seven tabs</h3><p>Gameplay, Interface, Audio, Display, Graphics, Controls and Accessibility.</p></div>
+      <div class="rule r-p"><h3>Keys that stay bound</h3><p>Rebinding a key had faults. They are fixed.</p></div>
+      <div class="rule r-s"><h3>Accessibility</h3><p>Subtitles, screen shake, gauge speed, and the chat's text size and backing.</p></div>
+    </div>
+    <div class="notes">
+      <ul class="c-new">
+        <li><strong>Controller, first pass.</strong> The menus follow a pad, and in a round A swings, the bumpers change club and the right trigger opens the abilities. It has been tested by sent button events only: see <a href="#gaps">Not yet verified</a>.</li>
+        <li><strong>Frame generation</strong> from AMD and NVIDIA is in the build, switched off by default.</li>
+        <li><strong>A performance box</strong> can sit in any corner: frames a second, the slow moments, and video memory.</li>
+        <li><strong>A studio logo</strong> plays before the opening film, and a third menu song joins the other two.</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <h3 class="split"><span class="where in">In Test Build 20</span> Packaged on 24 November</h3>
+<section id="screen" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">06</span><div class="plate-t"><h2>The round's screen</h2><span class="label">One panel, out of the ball's way</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Everything about the shot now lives in one panel on the right: the map, the wind, how far and from what lie, what is acting on the shot, and your abilities. Nothing hangs over the swing dial any more, and the bottom-left corner belongs to the chat.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-panel-before.jpg" width="1640" height="920" loading="lazy" alt="In-game, before: the round's screen with a wide panel on the right, a separate shot panel at the bottom left and a notice over the swing dial."><figcaption><b>Before</b>Test Build 26: a wider panel, a second panel at the bottom left, and notices over the swing.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-panel-after.jpg" width="1640" height="920" loading="lazy" alt="In-game, after: the first hole from the packaged build, with one narrower panel on the right holding the map, wind, shot lines, a Home Turf row and five ability cards; the chat sits at the bottom left."><figcaption><b>In Test Build 27</b>The panel is about a fifth narrower. Home Turf, a war cry, a fog bank and a shop item each show as a row in it.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-perf">
+        <li><strong>Ability cards</strong> are nearly a third shorter, with the key in a cap of the champion's colour, small bars for the uses left and a gold meter for the Realm Power. Armed is green. Charged is gold, with a sheen.</li>
+        <li><strong>Ability text was rewritten</strong> as "Use:" and "Effect:", one short line each.</li>
+        <li><strong>The club drum is gone.</strong> <kbd>W</kbd> and <kbd>S</kbd> still change club; the club shows in the swing dial.</li>
+        <li><strong>The camera moves in arcs.</strong> It was traced through five whole rounds, frame by frame, and four faults were fixed. It no longer travels along the ground.</li>
+      </ul>
+    </div>
+    <p class="fine"><span class="where dev">Since Test Build 27</span> &nbsp; On a deep-rough lie the panel's second line was cut short ("83% POW..."). It is fixed in the development build and will be in the next test build.</p>
+  </div>
+</section>
+
+<section id="size">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">07</span><div class="plate-t"><h2>A smaller download</h2><span class="label">And what the game asks of a graphics card</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Every model ever imported was being packed into the download, used or not. Forty-six that no hole uses are now left out, along with old working files. Each hole was checked first: none of the forty-six is ever loaded.</p>
+    <ol class="card tee size">
+      <li class="row head"><span>Build</span><span>Download</span><span class="axis"><span style="left:0">0</span><span style="left:25%">4</span><span style="left:50%">8</span><span style="left:75%">12</span></span><span class="v">GB, zipped</span><span class="d">Unpacked</span></li>
+      <li class="row" style="--a:209.25"><span class="n">26</span><span class="nm">Test Build 26</span><span class="bar"><i class="g"></i></span><span class="v"><b>13.95</b></span><span class="d even">14.92</span></li>
+      <li class="row" style="--a:193.2"><span class="n">27</span><span class="nm">Test Build 27</span><span class="bar"><i class="g"></i></span><span class="v"><b>12.88</b></span><span class="d even">13.31</span></li>
+    </ol>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-tool">
+        <li><strong>Video memory, measured in a packaged build</strong> on The Giant's Feast at 1920&times;1080: Low 5.1 GB, Medium 5.4 GB, High 6.8 GB. On a card with 8 GB the game picks its own preset and holds memory back for safety.</li>
+        <li><strong>Loading.</strong> The spectators are kept between holes instead of being built again. From the tee-off button to the first tee took 9.0 seconds; it now takes between 1.8 and 3.7, in development-build runs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="notes" class="alt">
+  <div class="wrap notes">
+    <div class="plate"><span class="plate-n">08</span><div class="plate-t"><h2>Patch notes</h2><span class="label">Everything since the 25 November update</span></div></div>
+
+    <h3 class="split"><span class="where in">In Test Build 27</span> Packaged on 30 November</h3>
 
     <div class="group c-new">
-      <div><span class="chip">New</span><h3>Added</h3><div class="count">5 additions</div></div>
+      <div><span class="chip">New</span><h3>Added</h3><div class="count">16 additions</div></div>
       <ul>
-        <li><strong>The Starfall Isles (hole 11) are the Archmage's home.</strong> The Earth is gone from the sky. In its place: the Great Portal, his tower, three libraries, two orreries and an apprentice.</li>
-        <li><strong>New dragons,</strong> modelled in flight and rigged: fire, frost, astral and gold.</li>
-        <li><strong>New giant eagles</strong> on Stormcrown Aerie, with standing, take-off, flying, gliding and hovering motions.</li>
-        <li><strong>A celebration for each champion</strong> when their ball drops.</li>
-        <li><strong>Flags wave.</strong> The pin's flag turns down the game's wind and moves with its strength. The banners on the Aerie's nests whip in a wind that never drops.</li>
+        <li><strong>Reactions:</strong> nine, one a champion, on <kbd>Y</kbd> while a rival swings. Three a round.</li>
+        <li><strong>The Goblin's Hollow:</strong> a shop level after the ninth hole, eight one-use items, and two voices with a good deal to say.</li>
+        <li><strong>Match play and Bounties</strong> as optional scoring, and the wager on the next hole.</li>
+        <li><strong>REALM BROKEN</strong> when a champion is beaten on their home hole.</li>
+        <li><strong>Best-shot replay</strong> at the end of a hole.</li>
+        <li><strong>Photo mode</strong> on <kbd>F8</kbd>.</li>
+        <li><strong>Mastery ranks</strong> for each champion.</li>
+        <li><strong>Tobin's four lessons.</strong></li>
+        <li><strong>One online lobby</strong> where everyone picks a champion together, with a Game Setup sheet for the host.</li>
+        <li><strong>Holes and order:</strong> five kinds of round, any holes, in any order.</li>
+        <li><strong>The chat box.</strong></li>
+        <li><strong>A leaderboard</strong> of this PC's thirty best eighteen-hole cards.</li>
+        <li><strong>Graphics presets, a frame limit, a video memory line and a performance box.</strong></li>
+        <li><strong>An Accessibility tab.</strong></li>
+        <li><strong>A first pass at controller support.</strong></li>
+        <li><strong>A new voice pack:</strong> both announcers, all nine champions, the Colossus and Tobin, and a spoken preview for each hole.</li>
       </ul>
     </div>
 
     <div class="group c-perf">
       <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">9 changes</div></div>
       <ul>
-        <li><strong>Gloomgate Vale (hole 4) is laid out again:</strong> a winding fairway over four rises, a cut across it, and a two-tier green. Its water is now sludge.</li>
-        <li><strong>Dragon's Spine (hole 2):</strong> the volcano ring and the mesas stand at the edge of the ground, and the gap between is filled with spires, lit mushrooms, ribs and lava light.</li>
-        <li><strong>Lobby line-up:</strong> the champions stand where the camera can see all of them, on every hole. Small things in the way are hidden while the lobby is up.</li>
-        <li><strong>Lobby player icons</strong> are lit and captured again. They had looked half-drawn, then washed out.</li>
-        <li><strong>Starshard Arrow scatters wider:</strong> the five pieces fall within 13% of the carry (12 to 30 yards), up from 7.5%.</li>
-        <li><strong>The swing meter runs 8% slower.</strong></li>
-        <li><strong>The putting line</strong> draws about 70% of the way from the ball to the hole.</li>
-        <li><strong>Menu music is louder</strong> and plays through every screen before a match.</li>
-        <li><strong>The logo</strong> is the original art with its edges cleaned and its smudges removed. On the title it sits lower and the buttons sit higher.</li>
-      </ul>
-    </div>
-
-    <div class="group c-fix">
-      <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">5 fixes</div></div>
-      <ul>
-        <li><strong>The "wall" on the far horizon.</strong> On every hole the cloud was smeared straight down in streaks where sky met ground. The sky now curves over a round world.</li>
-        <li><strong>Eagle nests hung in the air</strong> on Stormcrown Aerie. They stand on the ground.</li>
-        <li><strong>The Vale's temple:</strong> its stair and fountain overhung empty air. There is ground under them now.</li>
-        <li><strong>Clouds raced</strong> on the Vale, Stormcrown Aerie and Hall of the Fallen. They drift slower.</li>
-        <li><strong>Small interface faults:</strong> "1St Shot" reads "1st Shot", the score table no longer stretches across the screen, and the pin marker is drawn as one clean shape.</li>
-      </ul>
-    </div>
-
-    <h3 class="split"><span class="where dev">Since Test Build 20</span> In the development build</h3>
-
-    <div class="group c-new">
-      <div><span class="chip">New</span><h3>Added</h3><div class="count">5 additions</div></div>
-      <ul>
-        <li><strong>Eighteen champion skins,</strong> two for each champion, with a row on the champion card and over your lobby plate to choose one. A message tells you when you earn one.</li>
-        <li><strong>Landing camera,</strong> with a switch under Settings, Gameplay.</li>
-        <li><strong>Graded approach calls:</strong> Stone Dead, Tight! and On the Green, with the distance left in feet.</li>
-        <li><strong>A second menu song.</strong> The two take turns: when one ends the other starts.</li>
-        <li><strong>Eight coast mountains</strong> round the World Turtle.</li>
-      </ul>
-    </div>
-
-    <div class="group c-perf">
-      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">8 changes</div></div>
-      <ul>
-        <li><strong>Halls of the Great Forge:</strong> a far larger hall, taller hammer gantries, and a corner map fitted to the course.</li>
-        <li><strong>The World Turtle:</strong> the fairway cut into his shell, his head turned back, a faster swim, an older-looking shell.</li>
-        <li><strong>The Giant's Feast:</strong> a winding table runner with folds in the cloth.</li>
-        <li><strong>The crowd reacts less often</strong> after shots and abilities. In a test round on the Great Forge, 5 of 14 reactions were let through.</li>
-        <li><strong>Seraphine's swords</strong> circle her, centred and clear of her body.</li>
-        <li><strong>Computer golfers plan with what they have armed.</strong> They allow for a power boost, lay up after a lost ball, and Malgrath keeps Spawn of Malgrath for holes long enough to want it.</li>
-        <li><strong>Aurora Fjord (hole 15):</strong> the green was a dark patch at night. It has a soft pool of aurora light.</li>
-        <li><strong>The Starfall Isles:</strong> an old ring-shaped landmark was showing as a black cut-out in front of the Great Portal. It is removed.</li>
+        <li><strong>Every menu screen</strong> rebuilt; champion select on frosted glass.</li>
+        <li><strong>Settings</strong> in seven tabs.</li>
+        <li><strong>The round's screen:</strong> one right-hand panel, shorter ability cards, chat at the bottom left.</li>
+        <li><strong>Ability text</strong> rewritten as Use and Effect.</li>
+        <li><strong>The camera</strong> travels in arcs between views.</li>
+        <li><strong>The swing gauge</strong> times a key press from the moment it was pressed, and has a speed setting.</li>
+        <li><strong>The old card market</strong> is off by default (Settings, Gameplay). The Hollow replaces it.</li>
+        <li><strong>The Colossus</strong> on Throne of Ash has a new model and a voice.</li>
+        <li><strong>The download</strong> is 1.07 GB smaller.</li>
       </ul>
     </div>
 
     <div class="group c-fix">
       <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">6 fixes</div></div>
       <ul>
-        <li><strong>The computer golfer hit out of bounds five times running</strong> on The Colosseum of Kings and took a 10. It was hitting harder after every lost ball. It now makes par there.</li>
-        <li><strong>Banners drawn on top of each other</strong> when an ability, a drive distance and a dice card came up together.</li>
-        <li><strong>Cameras inside trees, boulders and the gallery</strong> on several abilities and on the landing camera.</li>
-        <li><strong>A meteor ball swallowed the follow camera</strong> for a frame.</li>
-        <li><strong>Ghosts across the lens</strong> on a short putt under Haunted Green.</li>
-        <li><strong>"Her own ball"</strong> in the message when the Archmage plays a plundered Starshard Arrow. It says "his".</li>
+        <li><strong>The wrong score banner</strong> after a shot, and the golfer snapping back to their old spot.</li>
+        <li><strong>Key rebinding</strong> faults.</li>
+        <li><strong>The Great Forge's gate:</strong> the opening is 22 yards wide and the hammer is down for half of each seven seconds. Six of nine test shots went through.</li>
+        <li><strong>Skins:</strong> the Archmage's left hand and staff, and Seraphine's and Sylvara's own heads on their skins.</li>
+        <li><strong>Fenrik's howl</strong> was clipping.</li>
+        <li><strong>A tool's file in the download</strong> carried a folder path from the build PC. It is no longer packed.</li>
       </ul>
     </div>
 
     <div class="group c-tool">
-      <div><span class="chip">Under the hood</span><h3>Testing</h3><div class="count">4 checks</div></div>
+      <div><span class="chip">Under the hood</span><h3>Testing</h3><div class="count">5 checks</div></div>
       <ul>
-        <li><strong>All 36 abilities were filmed in play</strong> against a computer rival. The changed ones were filmed again after their fixes, except the four listed under Not yet verified.</li>
-        <li><strong>Holes 9 to 18 were each played start to finish</strong> by computer golfers in the development build. Every hole completed, with no hang.</li>
-        <li><strong>Skins:</strong> an eighteen-hole round was run against a scratch save file to check both unlock rules. No test wrote to a player's own save.</li>
-        <li><strong>Menu songs:</strong> 13 hand-overs in a row in a shortened run, the two songs in turn each time.</li>
+        <li><strong>The packaged Test Build 27 was started on all eighteen holes and in the Hollow,</strong> with a picture taken from each.</li>
+        <li><strong>The download was listed model by model</strong> with the engine's own tool: every model a hole uses is in it, and none of the forty-six left out.</li>
+        <li><strong>A host and a guest</strong> were run from the packaged build on one PC: the guest joined, picked and locked a champion.</li>
+        <li><strong>The Hollow was run end to end,</strong> with a guest buying, in Test Build 24's checks.</li>
+        <li><strong>Real key presses</strong> were sent through the chat and through a round played by keys alone: sixteen checks, all pass.</li>
       </ul>
     </div>
   </div>
@@ -560,43 +602,19 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
   <figcaption><div class="wrap credit">Art from the opening cinematic</div></figcaption>
 </figure>
 
-<section id="frames">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">06</span><div class="plate-t"><h2>Frame rates</h2><span class="label">Measured in the packaged builds</span></div></div>
-    <p class="tagline"><span class="where in">Test Builds 19 and 20</span></p>
-    <p class="intro">These are tee views in the packaged game: the camera at the tee for 25 seconds, at 1640&times;920 with the frame rate uncapped. It is a lighter test than the whole-hole scorecard in the <a href="update-2026-11-24.html#scorecard">24 November update</a>, so the two sets of numbers do not compare.</p>
-    <ol class="card tee">
-      <li class="row head"><span>Hole</span><span>Name</span><span class="axis"><span style="left:0">0</span><span style="left:25%">60</span><span style="left:50%">120</span><span style="left:75%">180</span></span><span class="v">Frames a second</span><span class="d">Build</span></li>
-      <li class="row" style="--a:136"><span class="n">1</span><span class="nm">Elderwood Gate</span><span class="bar"><i class="g"></i></span><span class="v"><b>136</b></span><span class="d even">19</span></li>
-      <li class="row" style="--a:168"><span class="n">2</span><span class="nm">Dragon's Spine</span><span class="bar"><i class="g"></i></span><span class="v"><b>168</b></span><span class="d even">20</span></li>
-      <li class="row" style="--a:181"><span class="n">4</span><span class="nm">Gloomgate Vale</span><span class="bar"><i class="g"></i></span><span class="v"><b>181</b></span><span class="d even">20</span></li>
-      <li class="row" style="--a:155"><span class="n">5</span><span class="nm">Ironforge Deep</span><span class="bar"><i class="g"></i></span><span class="v"><b>155</b></span><span class="d even">20</span></li>
-      <li class="row" style="--a:143"><span class="n">7</span><span class="nm">Vale of Falling Waters</span><span class="bar"><i class="g"></i></span><span class="v"><b>143</b></span><span class="d even">20</span></li>
-      <li class="row" style="--a:170"><span class="n">10</span><span class="nm">The Colosseum of Kings</span><span class="bar"><i class="g"></i></span><span class="v"><b>170</b></span><span class="d even">19</span></li>
-      <li class="row" style="--a:224"><span class="n">11</span><span class="nm">The Starfall Isles</span><span class="bar"><i class="g"></i></span><span class="v"><b>224</b></span><span class="d even">20</span></li>
-      <li class="row" style="--a:175"><span class="n">13</span><span class="nm">Stormcrown Aerie</span><span class="bar"><i class="g"></i></span><span class="v"><b>175</b></span><span class="d even">20</span></li>
-      <li class="row" style="--a:208"><span class="n">14</span><span class="nm">Hall of the Fallen</span><span class="bar"><i class="g"></i></span><span class="v"><b>208</b></span><span class="d even">19</span></li>
-      <li class="row" style="--a:228"><span class="n">16</span><span class="nm">Halls of the Great Forge<small>Reworked since</small></span><span class="bar"><i class="g"></i></span><span class="v"><b>228</b></span><span class="d even">19</span></li>
-      <li class="row" style="--a:125"><span class="n">17</span><span class="nm">The Giant's Feast<small>Reworked since</small></span><span class="bar"><i class="g"></i></span><span class="v"><b>125</b></span><span class="d even">19</span></li>
-      <li class="row" style="--a:198"><span class="n">18</span><span class="nm">The World Turtle<small>Reworked since</small></span><span class="bar"><i class="g"></i></span><span class="v"><b>198</b></span><span class="d even">19</span></li>
-    </ol>
-    <p class="fine"><strong>What is not measured.</strong> Holes 16, 17 and 18 were timed before their rework, and the Great Forge is now much larger. Since Test Build 20 the material on every model was also changed so that trees can thin away near the camera. No hole has been timed again after either change.</p>
-  </div>
-</section>
-
 <section id="gaps" class="alt">
   <div class="wrap">
-    <div class="plate"><span class="plate-n">07</span><div class="plate-t"><h2>Not yet verified</h2><span class="label">What to watch for</span></div></div>
+    <div class="plate"><span class="plate-n">09</span><div class="plate-t"><h2>Not yet verified</h2><span class="label">What to watch for when you play</span></div></div>
     <div class="gaps">
-      <div class="gap"><h3>Test Build 20 had no full play test</h3><p>Its title screen and six tee views were checked and nothing crashed. The automated round was started three times and stopped each time, so it never finished on the final build.</p></div>
-      <div class="gap"><h3>Nothing since is packaged</h3><p>Sections 01, 02 and 04 are in the development build only. They have not been built into a download or timed.</p></div>
-      <div class="gap"><h3>Four ability changes not seen</h3><p>The Pit Fight camera held inside the stakes, Stormtalon's camera kept above ground, the Cyclone's funnel, and the landing camera's rule for deep rough were changed but did not come up in a test clip.</p></div>
-      <div class="gap"><h3>Skins online</h3><p>A joining player's skin shows on the host's screen. Their birdie count was followed over one hole only, and nobody has yet earned a skin in a real round.</p></div>
-      <div class="gap"><h3>Menu songs, by ear</h3><p>The hand-over between the two songs was tested in a shortened run and by meter. Nobody has listened to a whole song end and the next begin.</p></div>
-      <div class="gap"><h3>First picks</h3><p>The skin names, the five-birdie rule and the abilities' numbers are first picks. If a skin is too easy or too hard to earn, or an ability is never worth pressing, say so.</p></div>
-      <div class="gap"><h3>Two abilities online</h3><p>Hellgate and Crater Cup have still been played on one machine only.</p></div>
-      <div class="gap"><h3>Elderwood Gate hang</h3><p>A rare graphics-driver hang in the first seconds of hole 1 is still open on the development build.</p></div>
-      <div class="gap"><h3>The Colossus has no voice</h3><p>His heckles on Throne of Ash are still subtitles. The lines are not recorded.</p></div>
+      <div class="gap"><h3>No real controller yet</h3><p>Controller support was tested by sending button events to the game. Nobody has held a pad. If you plug one in, say what happens.</p></div>
+      <div class="gap"><h3>Two real PCs</h3><p>The lobby, the chat and the Hollow were run with a host and a guest on one PC. They have not been played between two homes on this build.</p></div>
+      <div class="gap"><h3>Voices and music, by ear</h3><p>The new voice pack, Fenwick, Pip, the Colossus and the third menu song were checked by meter and by script. Nobody has listened through them.</p></div>
+      <div class="gap"><h3>First picks</h3><p>How hard each reaction hits, the shop's prices, the wager's pay and the replay's rules are first picks. Tell us what is too strong or never worth it.</p></div>
+      <div class="gap"><h3>A cut word</h3><p>In deep rough the panel reads "83% POW...". It is fixed for the next build.</p></div>
+      <div class="gap"><h3>A graphics-driver hang</h3><p>One of twenty-six test launches of the packaged game stopped in the graphics driver a few seconds after starting, and ran on the second try. The cause is not found. If the game closes at launch, start it again and tell us.</p></div>
+      <div class="gap"><h3>Frame generation</h3><p>It is in the build and off. It has not been shown to help on the test PC, so treat it as an experiment.</p></div>
+      <div class="gap"><h3>World leaderboard</h3><p>The leaderboard is this PC's own. A shared board between players is not switched on.</p></div>
+      <div class="gap"><h3>Replay and photo keys</h3><p>The replay's skip key and photo mode's camera keys were worked by script, not by hand.</p></div>
     </div>
   </div>
 </section>
@@ -609,7 +627,7 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
     <img src="img/logo3.png" width="1210" height="234" loading="lazy" alt="Realmbreaker Golf">
     <div class="tour">Tour of the Shattered Realms</div>
     <div class="soon">Coming soon</div>
-    <p class="meta">Dev update &nbsp;&middot;&nbsp; 25 November 2026 &nbsp;&middot;&nbsp; Earlier: <a href="update-2026-11-24.html">24 November update</a> (the nine kits, all 36 abilities) &nbsp;&middot;&nbsp; <a href="test18.html">Test Build 18 patch notes</a></p>
+    <p class="meta">Dev update &nbsp;&middot;&nbsp; 30 November 2026 &nbsp;&middot;&nbsp; Earlier: <a href="update-2026-11-25.html">25 November update</a> (eighteen skins, three holes reworked) &nbsp;&middot;&nbsp; <a href="whats-next.html">The Road Ahead</a> &nbsp;&middot;&nbsp; <a href="updates.html">all updates</a></p>
   </div>
 </footer>
 
