@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realmbreaker Golf: Dev Update, 30 November 2026</title>
+<meta name="description" content="Test Build 27: reactions on a rival's swing, the Goblin's Hollow shop, replay and photo mode, a new online lobby with any holes in any order, rebuilt menus, and a smaller download.">
+<meta name="theme-color" content="#f2c75b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Realmbreaker Golf">
+<meta property="og:title" content="Dev Update: the golf is a duel now">
+<meta property="og:description" content="Test Build 27: nine reactions to play on a rival's swing, a shop in a swamp after the ninth hole, best-shot replay, photo mode, a chat box, rebuilt menus and settings, and a download a gigabyte smaller.">
+<meta property="og:url" content="https://capitolreal.github.io/realmbreaker-patch-notes/">
+<meta property="og:image" content="https://capitolreal.github.io/realmbreaker-patch-notes/img/t27-hero.jpg">
+<meta property="og:image:width" content="1640">
+<meta property="og:image:height" content="585">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0a0f0d;
+  --bg-2:#0f1713;
+  --panel:#141e19;
+  --panel-2:#1a2620;
+  --ink:#ece6d6;
+  --ink-dim:#a7ac9d;
+  --ink-faint:#737a6e;
+  --gold:#f2c75b;
+  --gold-hi:#ffe09a;
+  --gold-deep:#b58430;
+  --line:rgba(242,199,91,.24);
+  --line-soft:rgba(236,230,214,.10);
+  --fairway:#8fd16a;
+  --plate-a:#6f9f4c;
+  --plate-b:#3c6a2c;
+  --ember:#ff8a52;
+  --steel:#8fbbe0;
+  --wrap:1180px;
+  --gut:clamp(18px,4vw,40px);
+  --font:"Archivo",system-ui,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:17px;line-height:1.6;font-stretch:100%;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+::selection{background:var(--gold);color:#17120a}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.label{font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--gold)}
+.dim{color:var(--ink-dim)}
+p{margin:0 0 1em;max-width:65ch}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,15,13,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.top img{height:30px;width:auto}
+.top nav{display:flex;gap:24px;margin-left:auto}
+.top nav a{text-decoration:none;font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--ink-dim);padding:6px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.top nav a:hover{color:var(--gold-hi);border-color:var(--gold)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+.build{font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#17120a;background:linear-gradient(180deg,var(--gold-hi),var(--gold));padding:5px 10px 4px;border-radius:3px;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#06090a}
+.hero-art{position:relative}
+.hero-art img{width:100%;aspect-ratio:1640/585;max-height:640px;object-fit:cover;object-position:50% 40%}
+.hero-art::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(10,15,13,.30) 0%,rgba(10,15,13,0) 14%,rgba(10,15,13,0) 58%,rgba(10,15,13,.80) 86%,var(--bg) 100%)}
+.hero-copy{position:relative;margin-top:clamp(-120px,-8vw,-24px);padding-bottom:44px}
+.hero h1{
+  margin:10px 0 18px;font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;
+  font-size:clamp(33px,6vw,78px);line-height:.96;letter-spacing:-.01em;text-wrap:balance;
+  text-shadow:0 3px 26px rgba(0,0,0,.75);
+}
+.hero h1 em{font-style:inherit;background:linear-gradient(180deg,var(--gold-hi) 10%,var(--gold) 55%,var(--gold-deep));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 14px rgba(0,0,0,.7))}
+.hero .lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink);max-width:60ch;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.credit{font-stretch:75%;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.notice{display:inline-block;margin:6px 0 0;padding:10px 16px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;background:rgba(20,30,25,.86);font-size:15.5px;color:var(--ink);max-width:70ch}
+.notice strong{color:var(--gold-hi);font-weight:700}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,var(--panel-2),var(--panel));position:relative;margin-top:26px}
+.stats::before,.stats::after,.plate::before,.plate::after{content:"";position:absolute;top:50%;width:9px;height:9px;background:var(--gold);transform:translateY(-50%) rotate(45deg);box-shadow:0 0 0 2px var(--bg)}
+.stats::before,.plate::before{left:-5px}
+.stats::after,.plate::after{right:-5px}
+.stat{padding:22px 22px 20px;border-left:1px solid var(--line-soft)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-weight:900;font-style:italic;font-stretch:112%;font-size:clamp(24px,2.7vw,36px);line-height:1.05;white-space:nowrap}
+.stat b i{font-style:normal;font-weight:500;color:var(--gold);padding:0 .12em}
+.stat b span{color:var(--ink-faint)}
+.stat .label{display:block;margin-top:8px}
+.stat small{display:block;color:var(--ink-dim);font-size:14px;line-height:1.4;margin-top:2px}
+.fine{font-size:14.5px;color:var(--ink-dim);margin-top:14px;max-width:78ch}
+.fine strong{color:var(--ink);font-weight:600}
+
+/* sections */
+section{padding:clamp(54px,7vw,96px) 0}
+.alt{background:
+  repeating-linear-gradient(115deg,rgba(143,209,106,.028) 0 46px,rgba(143,209,106,0) 46px 92px),
+  linear-gradient(180deg,var(--bg-2),var(--bg));
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.plate{position:relative;display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,#26342c,#131b17);margin-bottom:26px;max-width:100%}
+.plate-n{display:grid;place-items:center;min-width:74px;padding:0 14px;border-radius:9px 0 0 9px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));font-weight:900;font-style:italic;font-stretch:118%;font-size:32px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45)}
+.plate-t{padding:11px 26px 10px 18px}
+.plate h2{margin:0;font-weight:800;font-stretch:118%;text-transform:uppercase;font-size:clamp(19px,2.4vw,27px);line-height:1.1;letter-spacing:.01em}
+.plate .label{font-size:12.5px;color:var(--ink-dim)}
+.intro{font-size:18px;color:var(--ink);margin-bottom:30px}
+
+/* rules strip */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 30px}
+.rule{border:1px solid var(--line-soft);border-top:3px solid var(--c);border-radius:6px;padding:16px 18px;background:var(--panel)}
+.rule h3{margin:0 0 4px;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:16px;color:var(--c)}
+.rule p{margin:0;color:var(--ink-dim);font-size:15.5px}
+.rule kbd,.notes kbd{font-family:inherit;font-weight:700;font-size:.82em;color:#17120a;background:var(--ink);border-radius:4px;padding:1px 7px 0;margin:0 2px}
+.r-p{--c:var(--gold)} .r-s{--c:var(--steel)} .r-a{--c:var(--fairway)}
+
+/* notes */
+.film ul,.notes ul{list-style:none;margin:0;padding:0}
+.film li,.notes li{position:relative;padding:0 0 0 22px;margin:0 0 12px;max-width:68ch}
+.film li::before,.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.group{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(18px,4vw,56px);padding:30px 0;border-top:1px solid var(--line-soft)}
+.group:first-of-type{border-top:1px solid var(--line)}
+.group h3{margin:0;font-weight:800;font-stretch:118%;text-transform:uppercase;font-size:20px;line-height:1.15}
+.chip{display:inline-flex;align-items:center;gap:8px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--c);margin-bottom:10px}
+.chip::before{content:"";width:8px;height:8px;background:var(--c);transform:rotate(45deg)}
+.group .count{font-size:14px;color:var(--ink-faint);margin-top:6px}
+.notes li{margin-bottom:14px}
+.notes li::before{background:var(--c)}
+.notes li strong{color:#fff;font-weight:700}
+.c-new{--c:var(--fairway)} .c-perf{--c:var(--gold)} .c-fix{--c:var(--ember)} .c-tool{--c:var(--steel)}
+
+/* art band */
+.band{position:relative;margin:0}
+.band img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 42%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,rgba(10,15,13,0) 22%,rgba(10,15,13,0) 60%,var(--bg) 100%)}
+.band figcaption{position:absolute;z-index:1;left:0;right:0;bottom:16px;text-align:right}
+
+/* scorecard */
+.card{list-style:none;margin:0;padding:6px 0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.row{display:grid;grid-template-columns:52px minmax(150px,1.15fr) minmax(0,3fr) 132px 70px;align-items:center;gap:0 18px;padding:9px 22px 9px 14px;border-top:1px solid var(--line-soft)}
+.row:first-child{border-top:0}
+.row .n{justify-self:start;display:grid;place-items:center;width:42px;height:30px;border-radius:5px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));font-weight:900;font-style:italic;font-stretch:112%;font-size:17px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.row .nm{font-weight:600;font-size:16px;line-height:1.25}
+.row .nm small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-faint);font-stretch:75%;text-transform:uppercase;letter-spacing:.12em}
+.bar{position:relative;height:12px;background:rgba(255,255,255,.055);border-radius:2px}
+.bar .b,.bar .g{position:absolute;top:0;bottom:0}
+.bar .b{left:0;width:calc(var(--b)/120*100%);background:#55635a;border-radius:2px 0 0 2px}
+.bar .g{left:calc(var(--b)/120*100%);width:calc((var(--a) - var(--b))/120*100%);background:linear-gradient(90deg,var(--gold-deep),var(--gold));border-radius:0 2px 2px 0}
+.row.newhole .bar .g{background:linear-gradient(90deg,var(--plate-b),var(--fairway))}
+.bar::after{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:rgba(236,230,214,.34)}
+.row .v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink-dim)}
+.row .v i{font-style:normal;color:var(--ink-faint);padding:0 .3em}
+.row .v b{color:#fff;font-weight:800;font-size:18px}
+.row .d{text-align:right;font-weight:800;font-stretch:112%;font-style:italic;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .d.even{color:var(--ink-faint);font-style:normal;font-stretch:75%;letter-spacing:.12em;font-size:13px}
+.row .d.nw{color:var(--fairway);font-style:normal;font-stretch:75%;letter-spacing:.12em;font-size:13px;text-transform:uppercase}
+.row.head{padding-top:12px;padding-bottom:8px}
+.row.head span{font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--ink-faint)}
+.axis{position:relative;height:16px}
+.axis span{position:absolute;top:0;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+.row.total{border-top:1px solid var(--line);background:rgba(242,199,91,.05);padding-top:13px;padding-bottom:13px}
+.row.total .nm{font-weight:800;font-stretch:112%;text-transform:uppercase}
+.row.total .n{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#17120a;text-shadow:none;font-size:13px;font-stretch:75%;font-style:normal;letter-spacing:.08em}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 16px;font-size:14px;color:var(--ink-dim)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:10px;border-radius:2px;background:#55635a}
+.key .k-a{background:linear-gradient(90deg,var(--gold-deep),var(--gold))}
+.key .k-n{background:linear-gradient(90deg,var(--plate-b),var(--fairway))}
+.key .k-t{width:1px;height:16px;background:rgba(236,230,214,.5);border-radius:0}
+
+/* champions and their kits */
+.champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.champ{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel);transition:border-color .2s,transform .2s}
+.champ:hover{border-color:var(--line);transform:translateY(-3px)}
+.champ img{width:100%;aspect-ratio:1040/580;object-fit:cover}
+.champ figcaption{padding:15px 18px 18px;border-top:1px solid var(--line)}
+.champ h3{margin:0;font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:17px;line-height:1.2}
+.champ .label{display:block;margin:3px 0 0;font-size:12.5px}
+.kit{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
+.kit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;padding-left:11px;border-left:2px solid var(--c)}
+.kit b{font-weight:800;font-stretch:108%;text-transform:uppercase;font-size:14.5px;line-height:1.25;color:#fff}
+.kit span{font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--c);white-space:nowrap}
+.kit p{grid-column:1/-1;margin:1px 0 0;color:var(--ink-dim);font-size:14.5px;line-height:1.4;font-style:normal}
+.k-p{--c:var(--gold)} .k-s{--c:var(--steel)} .k-a{--c:var(--fairway)}
+
+/* galleries */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.shots.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shot{margin:0}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line-soft);border-radius:6px}
+.shot figcaption{padding-top:9px;font-size:15px;color:var(--ink-dim)}
+.shot figcaption b{display:block;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--gold)}
+.shot figcaption strong{color:var(--ink);font-weight:700}
+
+/* holes */
+.holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.holes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hole{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel)}
+.hole img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.hole figcaption{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.hole .hn{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.hole .hn i{display:grid;place-items:center;min-width:42px;height:30px;padding:0 6px;border-radius:5px;background:linear-gradient(180deg,var(--plate-a),var(--plate-b));font-weight:900;font-style:italic;font-stretch:112%;font-size:17px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.hole h3{margin:0;font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:17px;line-height:1.2}
+.hole .label{display:block;font-size:12.5px;margin-bottom:8px}
+.hole p{margin:0;color:var(--ink-dim);font-size:15.5px}
+
+/* known gaps */
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gap{border:1px solid var(--line-soft);border-left:3px solid var(--ember);border-radius:6px;padding:20px 22px;background:var(--panel)}
+.gap h3{margin:0 0 6px;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:16px}
+.gap p{margin:0;color:var(--ink-dim);font-size:16px}
+
+/* footer */
+footer{position:relative;background:#06090a;border-top:1px solid var(--line)}
+footer .art img{width:100%;aspect-ratio:21/8;object-fit:cover;object-position:50% 62%}
+footer .art{position:relative}
+footer .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,9,10,.35),rgba(6,9,10,0) 30%,rgba(6,9,10,.2) 60%,#06090a 100%)}
+.sign{position:relative;margin-top:clamp(-64px,-4vw,-14px);padding-bottom:46px;text-align:center}
+.sign img{height:clamp(42px,6vw,70px);width:auto;margin:0 auto 14px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.8))}
+.sign .tour{font-stretch:75%;font-weight:600;text-transform:uppercase;letter-spacing:.3em;font-size:13px;color:var(--ink)}
+.sign .soon{font-weight:900;font-style:italic;font-stretch:125%;text-transform:uppercase;font-size:clamp(24px,3.6vw,40px);margin:12px 0 6px;color:var(--gold)}
+.sign .meta{margin:18px auto 0;color:var(--ink-faint);font-size:13.5px;max-width:none}
+.sign .meta a{color:var(--ink-dim)}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-art img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.12s}
+  .hero-copy>*:nth-child(3){animation-delay:.24s}
+  .hero-copy>*:nth-child(4){animation-delay:.38s}
+  .hero-copy>*:nth-child(5){animation-delay:.5s}
+  @keyframes settle{from{transform:scale(1.07);filter:brightness(.55)}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.champ{transition:none}}
+
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line-soft)}
+  .champs,.holes,.shots.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules{grid-template-columns:1fr}
+  .group{grid-template-columns:1fr;gap:14px}
+  .gaps{grid-template-columns:1fr}
+  .row{grid-template-columns:46px minmax(120px,1fr) minmax(0,1.6fr) 118px 58px;gap:0 12px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between;height:56px}
+  .top img{height:25px}
+  html{scroll-padding-top:66px}
+  .row{grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"n nm d" "n bar bar" "n v v";gap:5px 12px;padding:11px 14px 11px 12px;align-items:center}
+  .row .n{grid-area:n;align-self:start;width:36px}
+  .row .nm{grid-area:nm}.row .bar,.row .axis{grid-area:bar}.row .v{grid-area:v;text-align:left;font-size:14.5px}.row .d{grid-area:d}
+  .row .v b{font-size:15.5px}
+  .row.head{grid-template-areas:"n nm d" "n bar bar"}
+  .row.head .v{display:none}
+  .shots,.shots.three,.gaps,.holes,.holes.two{grid-template-columns:1fr}
+  .band img,footer .art img{aspect-ratio:16/9}
+  .band figcaption{position:static;text-align:left;padding-top:6px}
+}
+@media (max-width:540px){
+  .stats{grid-template-columns:1fr}
+  .stat{border-left:0;padding:16px 18px}
+  .stat:nth-child(n+2){border-top:1px solid var(--line-soft)}
+  .champs{grid-template-columns:1fr}
+  .plate-n{min-width:58px;font-size:25px}
+  .plate-t{padding:9px 18px 8px 14px}
+  .build{font-size:11px}
+  .hero .label{letter-spacing:.07em;font-size:12px}
+}
+/* ---- 25 November 2026: where a change lives, skins, tee-view table ---- */
+.where{display:inline-block;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1.3;padding:4px 9px 3px;border-radius:3px;white-space:nowrap;vertical-align:middle}
+.where.in{color:#17120a;background:linear-gradient(180deg,var(--gold-hi),var(--gold))}
+.where.dev{color:var(--fairway);box-shadow:inset 0 0 0 1px var(--fairway);background:rgba(143,209,106,.08)}
+.tagline{margin:-12px 0 18px}
+.split{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:44px 0 16px;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:17px;line-height:1.3;color:var(--ink-dim)}
+.plate + .split{margin-top:4px}
+.notes figcaption a,.shot figcaption a,.intro a,.sign a{text-underline-offset:3px}
+.intro a{color:var(--gold-hi)}
+.shot figcaption a{color:var(--ink)}
+
+.skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.skin{grid-column:span 2}
+.skin:last-child:nth-child(odd){grid-column:2/span 2}
+.skin{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel)}
+.skin figcaption{padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.skin h3{margin:0;font-weight:800;font-stretch:116%;text-transform:uppercase;font-size:17px;line-height:1.2}
+.skin .label{display:block;margin-top:3px;font-size:12.5px}
+.looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line-soft)}
+.look{background:var(--panel);padding-bottom:11px;text-align:center;min-width:0}
+.look img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.look b{display:block;margin:10px 6px 0;font-weight:800;text-transform:uppercase;font-size:13.5px;line-height:1.2;color:#fff;text-wrap:balance}
+.look span{display:block;margin:3px 5px 0;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11px;line-height:1.25;color:var(--c)}
+.l1{--c:var(--ink-faint)} .l2{--c:var(--fairway)} .l3{--c:var(--gold)}
+
+.tee .bar .g{left:0;width:calc(var(--a)/240*100%);border-radius:2px}
+.tee .bar::after{left:25%}
+.tee .row .d.even{font-style:normal}
+
+@media (max-width:760px){.skins{grid-template-columns:1fr}.skin,.skin:last-child:nth-child(odd){grid-column:auto}.tagline{margin-top:-8px}}
+
+/* ---- 30 November 2026: reactions, shop items, size chart ---- */
+.react .gap,.items .gap{border-left-color:var(--gold)}
+.react .gap .label{display:block;margin:-2px 0 6px;font-size:12.5px;color:var(--gold)}
+.items{grid-template-columns:repeat(4,minmax(0,1fr))}
+.items .gap h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.items .gap h3 i{font-style:normal;font-weight:900;color:var(--gold-hi);white-space:nowrap}
+.intro kbd,.shot figcaption kbd,.fine kbd{font-family:inherit;font-weight:700;font-size:.82em;color:#17120a;background:var(--ink);border-radius:4px;padding:1px 7px 0;margin:0 2px}
+.size .bar::after{display:none}
+.lede a{color:var(--gold-hi);text-underline-offset:3px}
+@media (max-width:980px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.items{grid-template-columns:1fr}}/*PAST-TAB*/
+.past{display:inline-flex;align-items:center;gap:7px;margin-left:10px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1;color:#0b1620;background:linear-gradient(180deg,#bfdcf3,#8fbbe0);padding:6px 11px 5px;border-radius:3px;white-space:nowrap;text-decoration:none;box-shadow:0 0 0 1px rgba(143,187,224,.35),0 4px 14px rgba(143,187,224,.18);transition:filter .15s,transform .15s}
+.past::before{content:"";width:6px;height:6px;background:#0b1620;transform:rotate(45deg)}
+.past:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.past[aria-current]{color:#8fbbe0;background:transparent;box-shadow:inset 0 0 0 1px #8fbbe0}
+.past[aria-current]::before{background:#8fbbe0}
+@media (max-width:540px){.top .build{display:none}.past{margin-left:auto}}
+/*/PAST-TAB*/</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Realmbreaker Golf, top of page"><img src="img/logo3.png" width="1210" height="234" alt="Realmbreaker Golf"></a>
+    <nav aria-label="Sections">
+      <a href="#watch">Watch</a>
+      <a href="#duel">Duel</a>
+      <a href="#hollow">Hollow</a>
+      <a href="#online">Online</a>
+      <a href="#screen">Screen</a>
+      <a href="#notes">Notes</a>
+      <a href="#gaps">To check</a>
+    </nav>
+    <span class="build">Test Build 27</span>
+    <a class="past" href="updates.html">Past updates</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-art">
+    <img src="img/t27-hero.jpg" width="1640" height="585" alt="In-game: the Goblin's Hollow at night. A market stall grown out of a giant stump glows with lanterns in a misty swamp; a champion and her goblin caddie stand before it.">
+  </div>
+  <div class="wrap hero-copy">
+    <div class="label">Dev update &nbsp;&middot;&nbsp; 30 November 2026 &nbsp;&middot;&nbsp; Test Build 27</div>
+    <h1>The golf is<br><em>a duel now.</em></h1>
+    <p class="lede">Four days ago <a href="whats-next.html">The Road Ahead</a> listed what would be built next. Most of it is built: you can spoil a rival's swing, shop in a swamp after the ninth hole, replay the best shot, and choose the holes and their order online. It is all in Test Build 27, packaged on 30 November.</p>
+    <p class="notice"><strong>One label on this page.</strong> <span class="where in">In Test Build 27</span> is in the packaged build. Everything here carries it, except one small fix made after packaging, marked <span class="where dev">Since Test Build 27</span>.</p>
+
+    <div class="stats">
+      <div class="stat"><b>9</b><span class="label">Reactions</span><small>one for each champion, played on a rival's swing</small></div>
+      <div class="stat"><b>8</b><span class="label">Items at the Hollow</span><small>buy one after the ninth hole, use it once</small></div>
+      <div class="stat"><b>7</b><span class="label">Settings tabs</span><small>graphics presets, key rebinding, accessibility</small></div>
+      <div class="stat"><b><span>13.95</span><i>&rarr;</i>12.88</b><span class="label">Download, GB</span><small>46 unused models and old files left out</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="watch" style="padding:clamp(36px,5vw,64px) 0 0">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">&#9654;</span><div class="plate-t"><h2>Watch the update</h2><span class="label">1 min 36 s &nbsp;&middot;&nbsp; in-game footage, narrated</span></div></div>
+    <video controls preload="metadata" playsinline poster="video/update-2026-11-30-poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"><source src="video/update-2026-11-30.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<main>
+
+<section id="duel">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">01</span><div class="plate-t"><h2>Reactions</h2><span class="label">One key while a rival swings</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">While a rival stands over a full shot, press <kbd>Y</kbd> to play your champion's reaction on that one stroke. Each champion has their own. The rival sees what hit them before they swing, and every player's screen flies the same ball.</p>
+    <div class="rules">
+      <div class="rule r-a"><h3>Three a round</h3><p>Each golfer has three reactions for the whole round.</p></div>
+      <div class="rule r-p"><h3>One on a stroke</h3><p>Only one reaction lands on a stroke, and a golfer can be hit at most once a hole.</p></div>
+      <div class="rule r-s"><h3>Never on the green</h3><p>Putts are left alone. So are ability scenes and the hole's opening.</p></div>
+    </div>
+    <div class="gaps react">
+      <div class="gap"><h3>Blinding Dawn</h3><span class="label">Seraphine</span><p>The rival's miss goes twice as wide. A perfect strike is still perfect.</p></div>
+      <div class="gap"><h3>Brimstone</h3><span class="label">Malgrath</span><p>The stroke flies short: about 15 yards off a drive.</p></div>
+      <div class="gap"><h3>Cave-In</h3><span class="label">Brokk</span><p>Their lie plays like rough.</p></div>
+      <div class="gap"><h3>Dead Hand</h3><span class="label">Vex</span><p>The ball dies where it lands.</p></div>
+      <div class="gap"><h3>Twist of Fate</h3><span class="label">Archmage Thalorin</span><p>The shot hooks hard.</p></div>
+      <div class="gap"><h3>Moonblind</h3><span class="label">Sylvara</span><p>The rival aims with no landing ring.</p></div>
+      <div class="gap"><h3>Winter's Bite</h3><span class="label">Fenrik</span><p>Frozen hands: the stroke comes out low.</p></div>
+      <div class="gap"><h3>Headwind</h3><span class="label">Emra</span><p>A gale in their face.</p></div>
+      <div class="gap"><h3>War Cry</h3><span class="label">Grukka</span><p>Startled: the stroke flies long.</p></div>
+    </div>
+    <div class="shots" style="margin-top:30px">
+      <figure class="shot"><img src="img/t27-react.jpg" width="1640" height="920" loading="lazy" alt="In-game: a rival lines up a shot. A red bar at the foot of the screen reads Y, Blinding Dawn, on Vex, their miss goes twice as wide, with three dots for the uses left."><figcaption><b>In Test Build 27</b>The bar comes up while a rival is lining up. The dots are the reactions you have left.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-setup.jpg" width="1054" height="593" loading="lazy" alt="In-game: the host's Game Setup sheet. Rows for the course, scoring with Stroke Play, Match Play and Bounties, the caddie, mini-games and the shot clock."><figcaption><b>Also new</b><strong>Match play and Bounties.</strong> Two optional ways to score a round, beside stroke play, chosen on the Game Setup sheet. And beating a champion on their home hole now calls it: REALM BROKEN.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-new">
+        <li><strong>The wager.</strong> Put 20 gold on the next hole: par or better pays 40, a birdie pays 100.</li>
+        <li><strong>The putting read.</strong> A pulse of arrows runs downhill across the green, and the panel says how far a full shot <em>plays</em> once the wind and the slope are counted.</li>
+        <li><strong>The ground matters a little.</strong> Each realm's ground has its own bounce and roll, worth about 3 to 4% on a stroke.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="hollow" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">02</span><div class="plate-t"><h2>The Goblin's Hollow</h2><span class="label">A shop in a swamp, after the ninth hole</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">In a round longer than nine holes, everyone walks into the Hollow together after the ninth. It is its own small level, played in third person. Fenwick keeps the stall. You may buy one thing, and it works once: press <kbd>U</kbd> on the course to use it.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-shop.jpg" width="1640" height="920" loading="lazy" alt="In-game: a champion and her goblin caddie stand in a dark swamp before a lantern-lit stall built into a great stump. Eight items sit on cushions along the counter with their prices over them."><figcaption><b>In Test Build 27</b>The Hollow from the packaged build. Walk with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, look with the mouse, and roll the wheel to step nearer the stall.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-hollow2.jpg" width="1640" height="920" loading="lazy" alt="In-game: mist over black water between cypress trees hung with moss, green lights among the trunks."><figcaption><b>The swamp</b>Three kinds of tree, mist on the water, lights among the trunks, and things in the woods you cannot quite make out. Fenwick and Pip both have things to say about the place.</figcaption></figure>
+    </div>
+    <div class="gaps items" style="margin-top:30px">
+      <div class="gap"><h3>Sure-Foot Boots <i>50</i></h3><p>No power lost to rough or sand, one shot.</p></div>
+      <div class="gap"><h3>Stillwind Charm <i>60</i></h3><p>The wind does not touch one shot.</p></div>
+      <div class="gap"><h3>Hourglass Sand <i>80</i></h3><p>The swing meter at half speed, one shot.</p></div>
+      <div class="gap"><h3>Steady Hands <i>90</i></h3><p>A missed strike costs far less, one shot.</p></div>
+      <div class="gap"><h3>Ogre Tonic <i>110</i></h3><p>12% more power on one shot.</p></div>
+      <div class="gap"><h3>Second Wind <i>150</i></h3><p>One spent ability use comes back.</p></div>
+      <div class="gap"><h3>Fury Flask <i>190</i></h3><p>Your Realm Power, full.</p></div>
+      <div class="gap"><h3>Signature Seal <i>240</i></h3><p>One more use of your Signature.</p></div>
+    </div>
+    <p class="fine"><strong>Prices are in gold and are first picks.</strong> They were set by judgment, not from play. If something is never worth buying, or always is, say so.</p>
+  </div>
+</section>
+
+<section id="replay">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">03</span><div class="plate-t"><h2>Replay and photo mode</h2><span class="label">And two things for the long run</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-photo.jpg" width="1280" height="720" loading="lazy" alt="In-game: a picture taken in photo mode over Crystal Mere. Pink and blue crystal trees ring a lit lake, the gallery stands along the fairway, and nothing of the interface is on screen."><figcaption><b>New</b><strong>Photo mode.</strong> <kbd>F8</kbd> takes everything off the screen and frees the camera. Playing alone, the game waits for you. Space or Enter saves the picture to Documents, Realmbreaker Golf, Photos.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-replay.jpg" width="1280" height="720" loading="lazy" alt="In-game: a replay on Throne of Ash. The view follows a drive down the fairway under the words Best shot of the hole, Seraphine drives it 296 yards, with Space to skip at the foot."><figcaption><b>New</b><strong>Best-shot replay.</strong> When a hole ends, its best shot is shown again: a hole-out from off the green, a putt of 18 feet or more, an approach from 60 yards to within 6, or a drive of 280 yards that finds the fairway. This picture is from 27 November, with the older screen around it.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-new">
+        <li><strong>Mastery.</strong> Playing a champion earns points toward five ranks: Initiate, Adept, Veteran, Champion and Realmbreaker. It is a title, nothing more.</li>
+        <li><strong>Tobin's lessons.</strong> The Archmage's apprentice gives four short lessons: the swing, the approach, the putt and the reaction. Backspace ends them.</li>
+        <li><strong>The wheel pulls the view back</strong> on full shots, up to ten metres further back, for a better look down the hole.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="online" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">04</span><div class="plate-t"><h2>Playing online</h2><span class="label">One lobby, any holes, a chat box</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Join and Host both lead to one lobby now. Everyone chooses their champion there, on the same screen, and can see where the others are pointing. The host sets the round from a Game Setup sheet.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-lobby.jpg" width="1280" height="720" loading="lazy" alt="In-game: the online lobby as a guest sees it. Two champions stand by a lake; plates below name the host, still choosing, and the guest, locked in as Seraphine, with two open seats."><figcaption><b>In Test Build 27</b><strong>The lobby,</strong> from the packaged build, as a guest sees it. A champion someone has locked is marked taken for the rest.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-picker.jpg" width="1640" height="920" loading="lazy" alt="In-game: the Holes and Order sheet. Five round kinds across the top and the eighteen holes as tiles that can be switched on and put in order."><figcaption><b>New</b><strong>Holes and order.</strong> Five kinds of round: one hole, three holes, the front nine, the back nine, or all eighteen. Pick which holes, and drag them into the order you want.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-chat.jpg" width="1280" height="720" loading="lazy" alt="In-game, close up: the chat box at the bottom left of the round's screen. A line reads Blinding Dawn, Player on Malgrath, their miss goes twice as wide."><figcaption><b>New</b><strong>Chat.</strong> Press <kbd>/</kbd>, type, press Enter. The box also carries what used to pop up around the screen: who did what, the caddie's remarks, the announcers' lines.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-title.jpg" width="1640" height="920" loading="lazy" alt="In-game: the title screen of Test Build 27. Under Play and Play Online are How to Play, Settings, Full Screen, Quit Game and a new Leaderboard button; the version, 0.27.0, is in the corner."><figcaption><b>In Test Build 27</b><strong>Leaderboard.</strong> A new button on the title screen. Your PC keeps its thirty best eighteen-hole cards, with a filter on every column. The build's number now shows in the corner.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-perf">
+        <li><strong>For a laggy connection:</strong> the swing gauge now takes a key press at the moment it was pressed, not when the game got round to it, and Settings has a Gauge speed of 100, 90, 80 or 70%.</li>
+        <li><strong>Wrong banner, snapping golfer.</strong> A finished shot could show the wrong score banner and pull the golfer back to where they stood. Fourteen snap-backs in the old test round, none in the new one.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="menus">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">05</span><div class="plate-t"><h2>Menus and settings</h2><span class="label">Rebuilt, with a first pass at controllers</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Every menu screen was built again on the engine's interface layer. Buttons take a pointer, a keyboard or a pad, and a focus ring shows where you are.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-select.jpg" width="1640" height="920" loading="lazy" alt="In-game: champion select. A champion stands in the scene behind a frosted glass card with their name, abilities and stats, and the row of nine portraits below."><figcaption><b>In Test Build 27</b><strong>Champion select</strong> on frosted glass, with the champion standing in the scene behind it.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-graphics.jpg" width="1640" height="920" loading="lazy" alt="In-game: Settings, the Graphics tab, with a preset row of Low, Medium and High, a frame limit, frame generation switches and a line showing video memory in use."><figcaption><b>In Test Build 27</b><strong>Graphics.</strong> Low, Medium and High, a frame limit from 30 to uncapped, and a line that shows how much of your card's memory the game is using. The preset is chosen for your card the first time.</figcaption></figure>
+    </div>
+    <div class="rules" style="margin-top:30px">
+      <div class="rule r-a"><h3>Seven tabs</h3><p>Gameplay, Interface, Audio, Display, Graphics, Controls and Accessibility.</p></div>
+      <div class="rule r-p"><h3>Keys that stay bound</h3><p>Rebinding a key had faults. They are fixed.</p></div>
+      <div class="rule r-s"><h3>Accessibility</h3><p>Subtitles, screen shake, gauge speed, and the chat's text size and backing.</p></div>
+    </div>
+    <div class="notes">
+      <ul class="c-new">
+        <li><strong>Controller, first pass.</strong> The menus follow a pad, and in a round A swings, the bumpers change club and the right trigger opens the abilities. It has been tested by sent button events only: see <a href="#gaps">Not yet verified</a>.</li>
+        <li><strong>Frame generation</strong> from AMD and NVIDIA is in the build, switched off by default.</li>
+        <li><strong>A performance box</strong> can sit in any corner: frames a second, the slow moments, and video memory.</li>
+        <li><strong>A studio logo</strong> plays before the opening film, and a third menu song joins the other two.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="screen" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">06</span><div class="plate-t"><h2>The round's screen</h2><span class="label">One panel, out of the ball's way</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Everything about the shot now lives in one panel on the right: the map, the wind, how far and from what lie, what is acting on the shot, and your abilities. Nothing hangs over the swing dial any more, and the bottom-left corner belongs to the chat.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/t27-panel-before.jpg" width="1640" height="920" loading="lazy" alt="In-game, before: the round's screen with a wide panel on the right, a separate shot panel at the bottom left and a notice over the swing dial."><figcaption><b>Before</b>The development build that morning: a wider panel, a second panel at the bottom left, and notices over the swing.</figcaption></figure>
+      <figure class="shot"><img src="img/t27-panel-after.jpg" width="1640" height="920" loading="lazy" alt="In-game, after: the first hole from the packaged build, with one narrower panel on the right holding the map, wind, shot lines, a Home Turf row and five ability cards; the chat sits at the bottom left."><figcaption><b>In Test Build 27</b>The panel is about a fifth narrower. Home Turf, a war cry, a fog bank and a shop item each show as a row in it.</figcaption></figure>
+    </div>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-perf">
+        <li><strong>Ability cards</strong> are nearly a third shorter, with the key in a cap of the champion's colour, small bars for the uses left and a gold meter for the Realm Power. Armed is green. Charged is gold, with a sheen.</li>
+        <li><strong>Ability text was rewritten</strong> as "Use:" and "Effect:", one short line each.</li>
+        <li><strong>The club drum is gone.</strong> <kbd>W</kbd> and <kbd>S</kbd> still change club; the club shows in the swing dial.</li>
+        <li><strong>The camera moves in arcs.</strong> It was traced through five whole rounds, frame by frame, and four faults were fixed. It no longer travels along the ground.</li>
+      </ul>
+    </div>
+    <p class="fine"><span class="where dev">Since Test Build 27</span> &nbsp; On a deep-rough lie the panel's second line was cut short ("83% POW..."). It is fixed in the development build and will be in the next test build.</p>
+  </div>
+</section>
+
+<section id="size">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">07</span><div class="plate-t"><h2>A smaller download</h2><span class="label">And what the game asks of a graphics card</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 27</span></p>
+    <p class="intro">Every model ever imported was being packed into the download, used or not. Forty-six that no hole uses are now left out, along with old working files. Each hole was checked first: none of the forty-six is ever loaded.</p>
+    <ol class="card tee size">
+      <li class="row head"><span>Build</span><span>Download</span><span class="axis"><span style="left:0">0</span><span style="left:25%">4</span><span style="left:50%">8</span><span style="left:75%">12</span></span><span class="v">GB, zipped</span><span class="d">Unpacked</span></li>
+      <li class="row" style="--a:209.25"><span class="n">26</span><span class="nm">Test Build 26</span><span class="bar"><i class="g"></i></span><span class="v"><b>13.95</b></span><span class="d even">14.92</span></li>
+      <li class="row" style="--a:193.2"><span class="n">27</span><span class="nm">Test Build 27</span><span class="bar"><i class="g"></i></span><span class="v"><b>12.88</b></span><span class="d even">13.31</span></li>
+    </ol>
+    <div class="notes" style="margin-top:34px">
+      <ul class="c-tool">
+        <li><strong>Video memory, measured in a packaged build</strong> on The Giant's Feast at 1920&times;1080: Low 5.1 GB, Medium 5.4 GB, High 6.8 GB. On a card with 8 GB the game picks its own preset and holds memory back for safety.</li>
+        <li><strong>Loading.</strong> The spectators are kept between holes instead of being built again. From the tee-off button to the first tee took 9.0 seconds; it now takes between 1.8 and 3.7, in development-build runs.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="notes" class="alt">
+  <div class="wrap notes">
+    <div class="plate"><span class="plate-n">08</span><div class="plate-t"><h2>Patch notes</h2><span class="label">Everything since the 25 November update</span></div></div>
+
+    <h3 class="split"><span class="where in">In Test Build 27</span> Packaged on 30 November</h3>
+
+    <div class="group c-new">
+      <div><span class="chip">New</span><h3>Added</h3><div class="count">16 additions</div></div>
+      <ul>
+        <li><strong>Reactions:</strong> nine, one a champion, on <kbd>Y</kbd> while a rival swings. Three a round.</li>
+        <li><strong>The Goblin's Hollow:</strong> a shop level after the ninth hole, eight one-use items, and two voices with a good deal to say.</li>
+        <li><strong>Match play and Bounties</strong> as optional scoring, and the wager on the next hole.</li>
+        <li><strong>REALM BROKEN</strong> when a champion is beaten on their home hole.</li>
+        <li><strong>Best-shot replay</strong> at the end of a hole.</li>
+        <li><strong>Photo mode</strong> on <kbd>F8</kbd>.</li>
+        <li><strong>Mastery ranks</strong> for each champion.</li>
+        <li><strong>Tobin's four lessons.</strong></li>
+        <li><strong>One online lobby</strong> where everyone picks a champion together, with a Game Setup sheet for the host.</li>
+        <li><strong>Holes and order:</strong> five kinds of round, any holes, in any order.</li>
+        <li><strong>The chat box.</strong></li>
+        <li><strong>A leaderboard</strong> of this PC's thirty best eighteen-hole cards.</li>
+        <li><strong>Graphics presets, a frame limit, a video memory line and a performance box.</strong></li>
+        <li><strong>An Accessibility tab.</strong></li>
+        <li><strong>A first pass at controller support.</strong></li>
+        <li><strong>A new voice pack:</strong> both announcers, all nine champions, the Colossus and Tobin, and a spoken preview for each hole.</li>
+      </ul>
+    </div>
+
+    <div class="group c-perf">
+      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">9 changes</div></div>
+      <ul>
+        <li><strong>Every menu screen</strong> rebuilt; champion select on frosted glass.</li>
+        <li><strong>Settings</strong> in seven tabs.</li>
+        <li><strong>The round's screen:</strong> one right-hand panel, shorter ability cards, chat at the bottom left.</li>
+        <li><strong>Ability text</strong> rewritten as Use and Effect.</li>
+        <li><strong>The camera</strong> travels in arcs between views.</li>
+        <li><strong>The swing gauge</strong> times a key press from the moment it was pressed, and has a speed setting.</li>
+        <li><strong>The old card market</strong> is off by default (Settings, Gameplay). The Hollow replaces it.</li>
+        <li><strong>The Colossus</strong> on Throne of Ash has a new model and a voice.</li>
+        <li><strong>The download</strong> is 1.07 GB smaller.</li>
+      </ul>
+    </div>
+
+    <div class="group c-fix">
+      <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">6 fixes</div></div>
+      <ul>
+        <li><strong>The wrong score banner</strong> after a shot, and the golfer snapping back to their old spot.</li>
+        <li><strong>Key rebinding</strong> faults.</li>
+        <li><strong>The Great Forge's gate:</strong> the opening is 22 yards wide and the hammer is down for half of each seven seconds. Six of nine test shots went through.</li>
+        <li><strong>Skins:</strong> the Archmage's left hand and staff, and Seraphine's and Sylvara's own heads on their skins.</li>
+        <li><strong>Fenrik's howl</strong> was clipping.</li>
+        <li><strong>A tool's file in the download</strong> carried a folder path from the build PC. It is no longer packed.</li>
+      </ul>
+    </div>
+
+    <div class="group c-tool">
+      <div><span class="chip">Under the hood</span><h3>Testing</h3><div class="count">5 checks</div></div>
+      <ul>
+        <li><strong>The packaged Test Build 27 was started on all eighteen holes and in the Hollow,</strong> with a picture taken from each.</li>
+        <li><strong>The download was listed model by model</strong> with the engine's own tool: every model a hole uses is in it, and none of the forty-six left out.</li>
+        <li><strong>A host and a guest</strong> were run from the packaged build on one PC: the guest joined, picked and locked a champion.</li>
+        <li><strong>The Hollow was run end to end,</strong> with a guest buying, in Test Build 24's checks.</li>
+        <li><strong>Real key presses</strong> were sent through the chat and through a round played by keys alone: sixteen checks, all pass.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<figure class="band">
+  <img src="img/k-vista.jpg" width="1600" height="894" loading="lazy" alt="Floating islands chained together above a golden storm: a temple isle, a volcano, and an ice shelf under an aurora.">
+  <figcaption><div class="wrap credit">Art from the opening cinematic</div></figcaption>
+</figure>
+
+<section id="gaps" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">09</span><div class="plate-t"><h2>Not yet verified</h2><span class="label">What to watch for when you play</span></div></div>
+    <div class="gaps">
+      <div class="gap"><h3>No real controller yet</h3><p>Controller support was tested by sending button events to the game. Nobody has held a pad. If you plug one in, say what happens.</p></div>
+      <div class="gap"><h3>Two real PCs</h3><p>The lobby, the chat and the Hollow were run with a host and a guest on one PC. They have not been played between two homes on this build.</p></div>
+      <div class="gap"><h3>Voices and music, by ear</h3><p>The new voice pack, Fenwick, Pip, the Colossus and the third menu song were checked by meter and by script. Nobody has listened through them.</p></div>
+      <div class="gap"><h3>First picks</h3><p>How hard each reaction hits, the shop's prices, the wager's pay and the replay's rules are first picks. Tell us what is too strong or never worth it.</p></div>
+      <div class="gap"><h3>A cut word</h3><p>In deep rough the panel reads "83% POW...". It is fixed for the next build.</p></div>
+      <div class="gap"><h3>A graphics-driver hang</h3><p>One of twenty-six test launches of the packaged game stopped in the graphics driver a few seconds after starting, and ran on the second try. The cause is not found. If the game closes at launch, start it again and tell us.</p></div>
+      <div class="gap"><h3>Frame generation</h3><p>It is in the build and off. It has not been shown to help on the test PC, so treat it as an experiment.</p></div>
+      <div class="gap"><h3>World leaderboard</h3><p>The leaderboard is this PC's own. A shared board between players is not switched on.</p></div>
+      <div class="gap"><h3>Replay and photo keys</h3><p>The replay's skip key and photo mode's camera keys were worked by script, not by hand.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="art"><img src="img/k-green.jpg" width="1600" height="894" loading="lazy" alt="A golf ball rolling toward a golden cup at sunset while a dragon crosses the sky."></div>
+  <div class="wrap sign">
+    <img src="img/logo3.png" width="1210" height="234" loading="lazy" alt="Realmbreaker Golf">
+    <div class="tour">Tour of the Shattered Realms</div>
+    <div class="soon">Coming soon</div>
+    <p class="meta">Dev update &nbsp;&middot;&nbsp; 30 November 2026 &nbsp;&middot;&nbsp; Earlier: <a href="update-2026-11-25.html">25 November update</a> (eighteen skins, three holes reworked) &nbsp;&middot;&nbsp; <a href="whats-next.html">The Road Ahead</a> &nbsp;&middot;&nbsp; <a href="updates.html">all updates</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
