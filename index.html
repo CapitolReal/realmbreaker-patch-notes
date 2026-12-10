@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Realmbreaker Golf: Dev Update, 3 December 2026</title>
-<meta name="description" content="Test Build 28: a chase skin for every champion that grows with your birdies, scorecard music, the booth talking over the card, the next hole loaded behind it, and 127 new sounds and lines.">
+<title>Realmbreaker Golf: Dev Update, 10 December 2026</title>
+<meta name="description" content="The Slice: nine new holes that follow the gods' ball from the first tee to the cup, in the development build. Plus Test Build 29: a calmer champion select and a second player on the same PC.">
 <meta name="theme-color" content="#f2c75b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Realmbreaker Golf">
-<meta property="og:title" content="Dev Update: chase skins, and a show between holes">
-<meta property="og:description" content="Test Build 28: nine chase skins for 18 holes at three under, a show at the end of every hole, the next hole loaded behind the card, and every ground and crowd with its own sound.">
+<meta property="og:title" content="Dev Update: The Slice, nine more holes">
+<meta property="og:description" content="Nine new holes follow the gods' ball: struck on the first tee, through the sky, the moon and the sea, down through hell, to stop on the lip of the cup.">
 <meta property="og:url" content="https://capitolreal.github.io/realmbreaker-patch-notes/">
-<meta property="og:image" content="https://capitolreal.github.io/realmbreaker-patch-notes/img/t28-hero.jpg">
+<meta property="og:image" content="https://capitolreal.github.io/realmbreaker-patch-notes/img/sl-hero.jpg">
 <meta property="og:image:width" content="1640">
 <meta property="og:image:height" content="585">
 <meta name="twitter:card" content="summary_large_image">
@@ -330,6 +330,17 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
 .chase span{display:block;margin-top:3px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;line-height:1.3;color:var(--gold)}
 .chase small{display:block;margin-top:5px;font-size:13.5px;line-height:1.35;color:var(--ink-dim)}
 @media (max-width:760px){.chase{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.chase figcaption{padding:9px 10px 10px}.chase small{font-size:12.5px}}
+/* ---- 10 December 2026: the Slice, nine hole cards ---- */
+.holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.holes figure{margin:0;border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;background:var(--panel)}
+.holes img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.holes figcaption{padding:11px 14px 13px}
+.holes b{display:flex;gap:10px;align-items:baseline;font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:15px;line-height:1.2;color:#fff}
+.holes b i{font-style:normal;flex:none;font-weight:900;color:#17120a;background:var(--fairway);border-radius:3px;padding:2px 6px 1px;font-size:13px}
+.holes span{display:block;margin-top:4px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;line-height:1.3;color:var(--gold)}
+.holes small{display:block;margin-top:5px;font-size:13.5px;line-height:1.35;color:var(--ink-dim)}
+@media (max-width:980px){.holes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.holes{grid-template-columns:1fr}}
 /*PAST-TAB*/
 .past{display:inline-flex;align-items:center;gap:7px;margin-left:10px;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1;color:#0b1620;background:linear-gradient(180deg,#bfdcf3,#8fbbe0);padding:6px 11px 5px;border-radius:3px;white-space:nowrap;text-decoration:none;box-shadow:0 0 0 1px rgba(143,187,224,.35),0 4px 14px rgba(143,187,224,.18);transition:filter .15s,transform .15s}
 .past::before{content:"";width:6px;height:6px;background:#0b1620;transform:rotate(45deg)}
@@ -345,173 +356,138 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
   <div class="wrap">
     <a href="#top" aria-label="Realmbreaker Golf, top of page"><img src="img/logo3.png" width="1210" height="234" alt="Realmbreaker Golf"></a>
     <nav aria-label="Sections">
-      <a href="#watch">Watch</a>
-      <a href="#chase">Chase skins</a>
-      <a href="#show">Hole end</a>
-      <a href="#sound">Sound</a>
+      <a href="#slice">The Slice</a>
+      <a href="#ending">The last hole</a>
+      <a href="#select">Select</a>
       <a href="#notes">Notes</a>
       <a href="#gaps">To check</a>
     </nav>
-    <span class="build">Test Build 28</span>
+    <span class="build">Test Build 29</span>
     <a class="past" href="updates.html">Past updates</a>
   </div>
 </div>
 
 <header class="hero" id="top">
   <div class="hero-art">
-    <img src="img/t28-hero.jpg" width="1640" height="585" alt="In-game, development build: the nine chase skins side by side, from Sylvara in glowing green bark to Emra in storm-blue feathers.">
+    <img src="img/sl-hero.jpg" width="1640" height="585" alt="Concept paintings for the nine new holes side by side: a cliff tee, a river of stars, a frozen lightning bolt, a brass clockwork city, the moon, a glass tower, a sunken city, a shaft into fire, and a giant golf ball on the lip of a cup.">
   </div>
   <div class="wrap hero-copy">
-    <div class="label">Dev update &nbsp;&middot;&nbsp; 3 December 2026 &nbsp;&middot;&nbsp; Test Build 28</div>
-    <h1>Chase skins,<br><em>and a show between holes.</em></h1>
-    <p class="lede">A fourth skin for every champion, earned the hard way and glowing brighter with every birdie. The end of a hole is now a moment: music, the scorecard, the booth talking you through it, and the next hole loaded before the curtain lifts.</p>
-    <p class="notice"><strong>Two labels on this page.</strong> <span class="where in">In Test Build 28</span> is in the packaged build of 2 December. <span class="where dev">Since Test Build 28</span> is in the development build only, for the next test build.</p>
+    <div class="label">Dev update &nbsp;&middot;&nbsp; 10 December 2026 &nbsp;&middot;&nbsp; Test Build 29</div>
+    <h1>The Slice:<br><em>nine more holes.</em></h1>
+    <p class="lede">The first eighteen holes tour the pieces of the broken world. These nine follow the shot that broke it: the gods' own ball, from the tee where it was struck to the cup it never reached.</p>
+    <p class="notice"><strong>Two labels on this page.</strong> <span class="where in">In Test Build 29</span> is in the packaged build of 4 December. <span class="where dev">Since Test Build 29</span> is in the development build only. The nine new holes are all here.</p>
+    <p class="fine" style="margin-top:10px">Banner: the concept paintings the holes were built from.</p>
 
     <div class="stats">
-      <div class="stat"><b>9</b><span class="label">Chase skins</span><small>one for each champion, for 18 holes at 3 under</small></div>
-      <div class="stat"><b>238</b><span class="label">Booth lines</span><small>the announcers talk over the scorecard</small></div>
-      <div class="stat"><b><span>13.9</span><i>&rarr;</i>1.4</b><span class="label">Seconds</span><small>waiting for the Vale after the card, development build</small></div>
-      <div class="stat"><b>127</b><span class="label">New sounds and lines</span><small>81 sounds and 46 voice lines</small></div>
+      <div class="stat"><b>9</b><span class="label">New holes</span><small>the Slice, cards 19 to 27</small></div>
+      <div class="stat"><b>27</b><span class="label">Holes in all</span><small>in the development build</small></div>
+      <div class="stat"><b>1</b><span class="label">Ending</span><small>the last putt finishes the gods' round</small></div>
+      <div class="stat"><b>2</b><span class="label">Players, one PC</span><small>new in Test Build 29: take turns</small></div>
     </div>
   </div>
 </header>
 
-<section id="watch" style="padding:clamp(36px,5vw,64px) 0 0">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">&#9654;</span><div class="plate-t"><h2>Watch the update</h2><span class="label">1 min 25 s &nbsp;&middot;&nbsp; in-game footage, narrated</span></div></div>
-    <video controls preload="metadata" playsinline poster="video/update-2026-12-03-poster.jpg" style="display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000"><source src="video/update-2026-12-03.mp4" type="video/mp4"></video>
-  </div>
-</section>
-
 <main>
 
-<section id="chase">
+<section id="slice">
   <div class="wrap">
-    <div class="plate"><span class="plate-n">01</span><div class="plate-t"><h2>Chase skins</h2><span class="label">The hardest thing in the game to earn</span></div></div>
-    <p class="tagline"><span class="where in">In Test Build 28</span></p>
-    <p class="intro">Each champion has a fourth skin. To earn it, finish a full 18-hole round at three under par or better with that champion. In a round it starts plain and grows with your birdies: brighter at one, three and five, with a burst on every birdie.</p>
-    <div class="rules">
-      <div class="rule r-a"><h3>18 holes, 3 under</h3><p>A whole round with that champion. Your best 18 is kept.</p></div>
-      <div class="rule r-p"><h3>Grows with birdies</h3><p>Three steps up through the round, and a burst each time.</p></div>
-      <div class="rule r-s"><h3>A piece of its own</h3><p>A crown, planets, spirit wolves, a halo, coins, lightning or souls.</p></div>
+    <div class="plate"><span class="plate-n">01</span><div class="plate-t"><h2>The Slice</h2><span class="label">Nine holes, one shot</span></div></div>
+    <p class="tagline"><span class="where dev">Since Test Build 29</span></p>
+    <p class="intro">Each hole is one thing the gods' ball hit on its way down. Every hole was painted first, then built to match the painting.</p>
+    <div class="holes">
+      <figure><img src="img/sl-h19.jpg" width="1000" height="563" loading="lazy" alt="In-game: a curled wave of turf over a trench fairway, a giant snapped club head lying at the tee."><figcaption><b><i>19</i>The First Tee</b><span>Par 4</span><small>Where the ball was struck. The divot is a valley.</small></figcaption></figure>
+      <figure><img src="img/sl-h20.jpg" width="1000" height="563" loading="lazy" alt="In-game: an autumn forest fairway under a torn sky full of stars and floating islands."><figcaption><b><i>20</i>Skyfall over Moonbrook</b><span>Par 4</span><small>The ball tore the sky. The forest falls upward.</small></figcaption></figure>
+      <figure><img src="img/sl-h21.jpg" width="1000" height="563" loading="lazy" alt="In-game: a fairway of white frozen lightning crossing a storm."><figcaption><b><i>21</i>The Standing Bolt</b><span>Par 4</span><small>A fairway on a frozen lightning bolt.</small></figcaption></figure>
+      <figure><img src="img/sl-h22.jpg" width="1000" height="563" loading="lazy" alt="In-game: round brass plates with green strips over a dark clockwork city lit with lanterns."><figcaption><b><i>22</i>The Orrery</b><span>Par 5</span><small>A brass city. Its wheels turn with every stroke.</small></figcaption></figure>
+      <figure><img src="img/sl-h23.jpg" width="1000" height="563" loading="lazy" alt="In-game: a pale lane across grey moon dust under a black sky with floating rocks."><figcaption><b><i>23</i>The Broken Moon</b><span>Par 5</span><small>Low gravity, and no air.</small></figcaption></figure>
+      <figure><img src="img/sl-h24.jpg" width="1000" height="563" loading="lazy" alt="In-game: a glass tower behind a green, between tall mirror shards showing other places."><figcaption><b><i>24</i>The Tower of Mirrors</b><span>Par 3</span><small>Through the wizard's lens, between the shards.</small></figcaption></figure>
+      <figure><img src="img/sl-h25.jpg" width="1000" height="563" loading="lazy" alt="In-game: a fairway under the sea, a drowned white palace ahead."><figcaption><b><i>25</i>The First Water Hazard</b><span>Par 4</span><small>The ball came down in the sea, over a drowned city.</small></figcaption></figure>
+      <figure><img src="img/sl-h26.jpg" width="1000" height="563" loading="lazy" alt="In-game: a grassy headland over a round shaft lined with lit floors, dropping into fire."><figcaption><b><i>26</i>The Long Drop</b><span>Par 3</span><small>One shot, straight down through the floor of hell.</small></figcaption></figure>
+      <figure><img src="img/sl-h27.jpg" width="1000" height="563" loading="lazy" alt="In-game: a giant golf ball, grown with turf, resting on the lip of an enormous cup."><figcaption><b><i>27</i>The Realmbreaker</b><span>Par 5</span><small>Played on the ball itself, stopped on the lip.</small></figcaption></figure>
     </div>
-    <div class="chase" style="margin-top:30px">
-      <figure><img src="img/t28-chase-elf.jpg" width="460" height="512" loading="lazy" alt="Sylvara in a cloak of dark leaves and antlers, veined with green light."><figcaption><b>Wrath of the Wildwood</b><span>Sylvara</span><small>Bark, antlers and green fire.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-demon.jpg" width="460" height="512" loading="lazy" alt="Malgrath in black armour split by glowing molten seams."><figcaption><b>Hellfire Incarnate</b><span>Malgrath</span><small>Molten seams and a crown.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-dwarf.jpg" width="460" height="512" loading="lazy" alt="Brokk in armour grown with tall pink and violet crystals."><figcaption><b>Gemheart King</b><span>Brokk</span><small>Crystals that catch the light.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-orc.jpg" width="460" height="512" loading="lazy" alt="Grukka in heavy gold armour with beast-head pauldrons and skull chains."><figcaption><b>The Golden Idol</b><span>Grukka</span><small>Solid gold, with coins.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-lich.jpg" width="460" height="512" loading="lazy" alt="Vex in dark bone armour with pale ghosts drifting round him."><figcaption><b>Soul Harvester</b><span>Vex</span><small>Ghosts circle him, one more a step.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-wizard.jpg" width="460" height="512" loading="lazy" alt="The Archmage in a deep blue robe of stars with a golden ring round his hat."><figcaption><b>Starweaver</b><span>Archmage Thalorin</span><small>A robe of stars, with planets.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-paladin.jpg" width="460" height="512" loading="lazy" alt="Seraphine in white and gold armour with a golden sunburst at her chest."><figcaption><b>Avenging Dawn</b><span>Seraphine</span><small>A sunburst and a halo.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-wolf.jpg" width="460" height="512" loading="lazy" alt="Fenrik in pale silver armour with wolf heads on his shoulders, two see-through spirit wolves beside him."><figcaption><b>Ghost of the North</b><span>Fenrik</span><small>Two spirit wolves at his side.</small></figcaption></figure>
-      <figure><img src="img/t28-chase-emra.jpg" width="460" height="512" loading="lazy" alt="Emra in dark blue feathers and gold, crackling with white lightning."><figcaption><b>Thunderbird</b><span>Emra</span><small>Storm feathers and lightning.</small></figcaption></figure>
+    <p class="fine"><strong>In-game, development build, 9 and 10 December.</strong> Tee views with the game's panels cut off. The pars and the looks are still being tuned.</p>
+  </div>
+</section>
+
+<section id="ending" class="alt">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">02</span><div class="plate-t"><h2>The last hole</h2><span class="label">From painting to course</span></div></div>
+    <p class="tagline"><span class="where dev">Since Test Build 29</span></p>
+    <p class="intro">The final hole is played on the gods' ball as it sits on the lip. Sink the last putt and the round they never finished is over: the ball tips over the lip and drops.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/sl-c27.jpg" width="1000" height="558" loading="lazy" alt="Concept painting: a giant golf ball grown with turf and ruins, on the lip of a vast cup ringed with stone thrones."><figcaption><b>Concept painting</b><strong>The plan.</strong> The ball on the lip, the thrones around the cup.</figcaption></figure>
+      <figure class="shot"><img src="img/sl-h27far.jpg" width="1000" height="563" loading="lazy" alt="In-game: the giant ball seen from across the plain, the cup's rim and standing stones in front."><figcaption><b>In-game, development build</b><strong>The hole.</strong> The cup is lit inside for the fall.</figcaption></figure>
     </div>
-    <p class="fine"><strong>In-game, champion select, development build of 3 December.</strong> These pictures show the remade models (below). The names are working names.</p>
+  </div>
+</section>
+
+<section id="select">
+  <div class="wrap">
+    <div class="plate"><span class="plate-n">03</span><div class="plate-t"><h2>Champion select</h2><span class="label">Calmer, and room for a friend</span></div></div>
+    <p class="tagline"><span class="where in">In Test Build 29</span></p>
+    <p class="intro">The select screen was cluttered, so it was rebuilt in three groups: your golfers on the left, the champion in the middle, the round at the bottom. Only the champion in view keeps full colour.</p>
+    <div class="shots">
+      <figure class="shot"><img src="img/sl-select.jpg" width="1640" height="920" loading="lazy" alt="In-game: champion select with Malgrath in the middle, a players list on the left with a second player on the same PC and two computer golfers, and the round choices along the bottom."><figcaption><b>In-game, 4 December build</b><strong>+ Player.</strong> Add a second real player on the same PC. You take turns.</figcaption></figure>
+    </div>
     <div class="notes" style="margin-top:30px">
       <ul class="c-perf">
-        <li><span class="where dev">Since Test Build 28</span> <strong>All 27 extra skins remade.</strong> Every skin, the earlier eighteen and the nine chase skins, has a new, cleaner model made from the same painting, each with its own rig.</li>
-        <li><span class="where dev">Since Test Build 28</span> <strong>Sized by the eyes.</strong> Each skin now stands so its eyes are at its champion's eye height, whatever it wears on its head.</li>
-        <li><span class="where in">In Test Build 28</span> <strong>Not so bright.</strong> The chase effects were toned down to half after the first look. They cost no frame rate in our tests.</li>
+        <li><strong>One accent.</strong> The world behind the champion goes soft and grey, with depth of field.</li>
+        <li><strong>Chase skins stay quiet</strong> until a great shot, then put on their show.</li>
+        <li><strong>Scorecard music</strong> is now cut from the game's own theme.</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section id="show" class="alt">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">02</span><div class="plate-t"><h2>The end of a hole</h2><span class="label">Music, the card, the booth, the curtain</span></div></div>
-    <p class="tagline"><span class="where in">In Test Build 28</span></p>
-    <p class="intro">When the last ball drops, music starts and the best shot is replayed. The scorecard comes up as the curtain's blades close behind it. The two announcers talk over it: the hole just played, who leads, who is struggling. Then the curtain names the next hole and opens on its tee.</p>
-    <div class="shots">
-      <figure class="shot"><img src="img/t28-card.jpg" width="1280" height="560" loading="lazy" alt="In-game: the scorecard for The Two Trees, hole 12, as gold-edged blades slide shut behind it; the wager offer sits under the card."><figcaption><b>In-game, development build</b><strong>The card.</strong> The curtain's blades close behind it while the booth talks.</figcaption></figure>
-      <figure class="shot"><img src="img/t28-curtain.jpg" width="800" height="450" loading="lazy" alt="In-game: the curtain, with the Realmbreaker Golf logo over the words Hole 2 of 3, Vale of Falling Waters."><figcaption><b>In-game, development build</b><strong>The curtain.</strong> It names the next hole, and lifts once that hole is ready.</figcaption></figure>
-    </div>
-    <div class="notes" style="margin-top:34px">
-      <ul class="c-new">
-        <li><strong>The next hole loads behind the card.</strong> On the Vale, the wait after the card fell from 13.9 seconds to 1.4. On Crystal Mere, from 3.4 to 1.0. Measured in the development build.</li>
-        <li><strong>238 booth lines</strong> picked to fit the score: a big lead, a close race, a bad hole.</li>
-        <li><span class="where dev">Since Test Build 28</span> <strong>Livelier scorecard music.</strong> Three new pieces with harp and lyre, drums and fiddle, faster than before.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="sound">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">03</span><div class="plate-t"><h2>Sound</h2><span class="label">Every ground, every crowd</span></div></div>
-    <p class="tagline"><span class="where in">In Test Build 28</span></p>
-    <p class="intro">The sounds that were placeholders are now recordings, and the champions got more to say.</p>
-    <div class="gaps">
-      <div class="gap"><h3>Bounces</h3><p>The ball lands with its own sound on fourteen kinds of ground.</p></div>
-      <div class="gap"><h3>Crowds</h3><p>Elves, dwarves, orcs, the dead, giants and the arena each cheer and groan their own way.</p></div>
-      <div class="gap"><h3>Reactions</h3><p>Each of the nine has its own sound, and the champion who plays it says a line.</p></div>
-      <div class="gap"><h3>Close finish</h3><p>Music builds over the last two holes when the lead is two strokes or less.</p></div>
-      <div class="gap"><h3>Tobin speaks</h3><p>The apprentice now reads his four lessons aloud.</p></div>
-      <div class="gap"><h3>The booth</h3><p>New calls for a halved hole, a hole taken, a bounty and a broken realm.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="archmage" class="alt">
-  <div class="wrap">
-    <div class="plate"><span class="plate-n">04</span><div class="plate-t"><h2>The Archmage</h2><span class="label">Hands, staff and sleeves</span></div></div>
-    <p class="tagline"><span class="where in">In Test Build 28</span></p>
-    <div class="shots">
-      <figure class="shot"><img src="img/t28-wizard.jpg" width="1640" height="920" loading="lazy" alt="In-game: champion select with Archmage Thalorin holding his staff upright, his card on the right."><figcaption><b>In-game, Test Build 28</b><strong>A better grip.</strong> His staff hand was posed by hand, his left palm turned to his body, and his sleeve now hangs down instead of out.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="notes">
+<section id="notes" class="alt">
   <div class="wrap notes">
-    <div class="plate"><span class="plate-n">05</span><div class="plate-t"><h2>Patch notes</h2><span class="label">Everything since the 30 November update</span></div></div>
+    <div class="plate"><span class="plate-n">04</span><div class="plate-t"><h2>Patch notes</h2><span class="label">Everything since the 3 December update</span></div></div>
 
-    <h3 class="split"><span class="where in">In Test Build 28</span> Packaged on 2 December</h3>
+    <h3 class="split"><span class="where in">In Test Build 29</span> Packaged on 4 December</h3>
 
     <div class="group c-new">
-      <div><span class="chip">New</span><h3>Added</h3><div class="count">6 additions</div></div>
+      <div><span class="chip">New</span><h3>Added</h3><div class="count">2 additions</div></div>
       <ul>
-        <li><strong>Chase skins:</strong> a fourth skin per champion, for 18 holes at three under.</li>
-        <li><strong>Scorecard music</strong> and the curtain between holes.</li>
-        <li><strong>The booth at the card:</strong> live talk on the score.</li>
-        <li><strong>The next hole loads</strong> while the card is up.</li>
-        <li><strong>81 recorded sounds:</strong> bounces, crowds, reactions, the wager and mastery.</li>
-        <li><strong>46 voice lines:</strong> reactions, Tobin's lessons, new booth calls.</li>
+        <li><strong>+ Player:</strong> a second real player on the same PC, taking turns.</li>
+        <li><strong>Remove a golfer</strong> from the list with one click.</li>
       </ul>
     </div>
 
     <div class="group c-perf">
-      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">3 changes</div></div>
+      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">5 changes</div></div>
       <ul>
-        <li><strong>The Archmage's</strong> staff hand, left palm and sleeve.</li>
-        <li><strong>Emra's two older skins and Blood Moon Alpha</strong> got their heads repaired.</li>
-        <li><strong>Hairline gaps</strong> in the skin models closed.</li>
+        <li><strong>Champion select</strong> in three groups; round options in one sheet.</li>
+        <li><strong>A calm backdrop:</strong> only the champion in view in colour.</li>
+        <li><strong>All 27 extra skins</strong> remade with cleaner models, sized by eye height.</li>
+        <li><strong>Chase skins</strong> quiet at rest, a show on a great shot.</li>
+        <li><strong>Scorecard music</strong> cut from the game's theme.</li>
+      </ul>
+    </div>
+
+    <h3 class="split"><span class="where dev">Since Test Build 29</span> Development build</h3>
+
+    <div class="group c-new">
+      <div><span class="chip">New</span><h3>Added</h3><div class="count">2 additions</div></div>
+      <ul>
+        <li><strong>The Slice:</strong> nine new holes, cards 19 to 27.</li>
+        <li><strong>The Fall:</strong> an ending on the last hole.</li>
       </ul>
     </div>
 
     <div class="group c-fix">
-      <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">1 fix</div></div>
+      <div><span class="chip">Fixes</span><h3>Fixed</h3><div class="count">3 fixes</div></div>
       <ul>
-        <li><strong>Deep rough:</strong> the panel no longer cuts off ("83% POW...").</li>
+        <li><strong>Dragon tails</strong> no longer spin while they glide.</li>
+        <li><strong>A ball no longer hangs</strong> on a steep bank.</li>
+        <li><strong>The Orrery's plates</strong> no longer wash out once the wheels turn.</li>
       </ul>
     </div>
 
     <div class="group c-tool">
-      <div><span class="chip">Under the hood</span><h3>Testing</h3><div class="count">3 checks</div></div>
+      <div><span class="chip">Under the hood</span><h3>Testing</h3><div class="count">2 checks</div></div>
       <ul>
-        <li><strong>The packaged build</strong> was started on all eighteen holes and in the Hollow, with a picture from each.</li>
-        <li><strong>A host and a guest</strong> from the package: the guest locked in.</li>
-        <li><strong>The download</strong> is 13.13 GB zipped, 13.57 unpacked.</li>
-      </ul>
-    </div>
-
-    <h3 class="split"><span class="where dev">Since Test Build 28</span> Development build</h3>
-    <div class="group c-perf">
-      <div><span class="chip">Changed</span><h3>Reworked</h3><div class="count">3 changes</div></div>
-      <ul>
-        <li><strong>All 27 extra skins</strong> remade with cleaner models.</li>
-        <li><strong>Skins sized by eye height.</strong></li>
-        <li><strong>Livelier scorecard music.</strong></li>
+        <li><strong>Online:</strong> a host and two guests played into the last hole and saw the Fall together.</li>
+        <li><strong>Computer golfers</strong> played the new holes to the card.</li>
       </ul>
     </div>
   </div>
@@ -522,15 +498,15 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
   <figcaption><div class="wrap credit">Art from the opening cinematic</div></figcaption>
 </figure>
 
-<section id="gaps" class="alt">
+<section id="gaps">
   <div class="wrap">
-    <div class="plate"><span class="plate-n">06</span><div class="plate-t"><h2>Not yet verified</h2><span class="label">What to watch for when you play</span></div></div>
+    <div class="plate"><span class="plate-n">05</span><div class="plate-t"><h2>Not yet verified</h2><span class="label">What to watch for</span></div></div>
     <div class="gaps">
-      <div class="gap"><h3>Unheard</h3><p>The scorecard music, the booth lines and the new sounds were checked by meter and speech reader. Nobody has listened through them.</p></div>
-      <div class="gap"><h3>Nobody has earned one</h3><p>The chase unlock was tested by script. No one has played 18 holes at three under for real.</p></div>
-      <div class="gap"><h3>First picks</h3><p>The skin names, the three-under rule and the glow strength are first picks.</p></div>
-      <div class="gap"><h3>Loading times</h3><p>The faster wait was measured in the development build, not the package.</p></div>
-      <div class="gap"><h3>Two real PCs</h3><p>The booth and the curtain online were run with host and guest on one PC.</p></div>
+      <div class="gap"><h3>Not packaged</h3><p>The nine new holes are in the development build only. No test build has them yet.</p></div>
+      <div class="gap"><h3>Still being tuned</h3><p>Colours, light and some pars are first picks. The Orrery's par is still open.</p></div>
+      <div class="gap"><h3>Unheard</h3><p>The Fall's sound has never been heard: every test ran muted.</p></div>
+      <div class="gap"><h3>Same-PC players</h3><p>Taking turns was tested by script, not yet by two people at one desk.</p></div>
+      <div class="gap"><h3>Two real PCs</h3><p>Online tests ran with every player on one PC.</p></div>
       <div class="gap"><h3>Still open</h3><p>No real controller yet, and the rare graphics-driver hang at launch is not solved.</p></div>
     </div>
   </div>
@@ -544,7 +520,7 @@ footer .art::after{content:"";position:absolute;inset:0;background:linear-gradie
     <img src="img/logo3.png" width="1210" height="234" loading="lazy" alt="Realmbreaker Golf">
     <div class="tour">Tour of the Shattered Realms</div>
     <div class="soon">Coming soon</div>
-    <p class="meta">Dev update &nbsp;&middot;&nbsp; 3 December 2026 &nbsp;&middot;&nbsp; Earlier: <a href="update-2026-11-30.html">30 November update</a> (the golf is a duel now) &nbsp;&middot;&nbsp; <a href="updates.html">all updates</a></p>
+    <p class="meta">Dev update &nbsp;&middot;&nbsp; 10 December 2026 &nbsp;&middot;&nbsp; Earlier: <a href="update-2026-12-03.html">3 December update</a> (chase skins, and a show between holes) &nbsp;&middot;&nbsp; <a href="updates.html">all updates</a></p>
   </div>
 </footer>
 
